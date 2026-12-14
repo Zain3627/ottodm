@@ -1,0 +1,25 @@
+  B1_manager fold 1/5: 0.41085
+  B1_manager fold 2/5: 0.41311
+  B1_manager fold 3/5: 0.40014
+  B1_manager fold 4/5: 0.40319
+  B1_manager fold 5/5: 0.40499
+B1_manager: CV log loss = 0.40645  (3.1 min)
+  B1_final fold 1/5: 0.41076
+  B1_final fold 2/5: 0.41300
+  B1_final fold 3/5: 0.40249
+  B1_final fold 4/5: 0.40401
+  B1_final fold 5/5: 0.40517
+B1_final: CV log loss = 0.40709  (9.5 min)
+  B2_manager fold 1/5: 0.41023
+  B2_manager fold 2/5: 0.41227
+  B2_manager fold 3/5: 0.39847
+  B2_manager fold 4/5: 0.40137
+  B2_manager fold 5/5: 0.40441
+B2_manager: CV log loss = 0.40535  (2.6 min)
+  B2_final fold 1/5: 0.40977
+  B2_final fold 2/5: 0.41277
+  B2_final fold 3/5: 0.40081
+  B2_final fold 4/5: 0.40274
+  B2_final fold 5/5: 0.40504
+B2_final: CV log loss = 0.40623  (8.1 min)
+MGR DONE 22:00:34

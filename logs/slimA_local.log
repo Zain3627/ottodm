@@ -1,0 +1,33 @@
+  A_gate fold 1/5: 0.40668
+  A_gate fold 2/5: 0.40984
+  A_gate fold 3/5: 0.39698
+  A_gate fold 4/5: 0.40029
+  A_gate fold 5/5: 0.40166
+A_gate: CV log loss = 0.40309  (2.9 min)
+  A1_xgb fold 1/5: 0.41134
+  A1_xgb fold 2/5: 0.41355
+  A1_xgb fold 3/5: 0.40314
+  A1_xgb fold 4/5: 0.40600
+  A1_xgb fold 5/5: 0.40473
+A1_xgb: CV log loss = 0.40775  (8.6 min)
+  A1_lr fold 1/5: 0.40859
+  A1_lr fold 2/5: 0.41278
+  A1_lr fold 3/5: 0.39929
+  A1_lr fold 4/5: 0.40230
+  A1_lr fold 5/5: 0.40549
+A1_lr: CV log loss = 0.40569  (2.1 min)
+A1_blend: CV log loss = 0.40421  (blend {'A1_xgb': np.float64(0.403), 'A1_lr': np.float64(0.597)})
+  A2_xgb fold 1/5: 0.41110
+  A2_xgb fold 2/5: 0.41436
+  A2_xgb fold 3/5: 0.40358
+  A2_xgb fold 4/5: 0.40613
+  A2_xgb fold 5/5: 0.40516
+A2_xgb: CV log loss = 0.40807  (9.3 min)
+  A2_lr fold 1/5: 0.40923
+  A2_lr fold 2/5: 0.41362
+  A2_lr fold 3/5: 0.40034
+  A2_lr fold 4/5: 0.40307
+  A2_lr fold 5/5: 0.40634
+A2_lr: CV log loss = 0.40652  (6.9 min)
+A2_blend: CV log loss = 0.40471  (blend {'A2_xgb': np.float64(0.436), 'A2_lr': np.float64(0.564)})
+SLIMA LOCAL DONE

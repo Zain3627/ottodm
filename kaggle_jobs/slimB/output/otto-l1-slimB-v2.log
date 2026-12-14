@@ -1,0 +1,27 @@
+[{"stream_name":"stdout","time":79.155149617,"data":"  A_gate_resid fold 1/5: 0.40777\n"}
+,{"stream_name":"stdout","time":104.209709423,"data":"  A_gate_resid fold 2/5: 0.41138\n"}
+,{"stream_name":"stdout","time":129.271817036,"data":"  A_gate_resid fold 3/5: 0.39934\n"}
+,{"stream_name":"stdout","time":154.420780759,"data":"  A_gate_resid fold 4/5: 0.40317\n"}
+,{"stream_name":"stdout","time":179.499047804,"data":"  A_gate_resid fold 5/5: 0.40395\n"}
+,{"stream_name":"stdout","time":179.511447841,"data":"A_gate_resid: CV log loss = 0.40512  (2.2 min)\n"}
+,{"stream_name":"stdout","time":279.750311,"data":"  A3_xgb fold 1/5: 0.41285\n"}
+,{"stream_name":"stdout","time":365.744879132,"data":"  A3_xgb fold 2/5: 0.41532\n"}
+,{"stream_name":"stdout","time":450.408928743,"data":"  A3_xgb fold 3/5: 0.40429\n"}
+,{"stream_name":"stdout","time":540.856508018,"data":"  A3_xgb fold 4/5: 0.40759\n"}
+,{"stream_name":"stdout","time":621.287449892,"data":"  A3_xgb fold 5/5: 0.40659\n"}
+,{"stream_name":"stdout","time":621.299315841,"data":"A3_xgb: CV log loss = 0.40933  (7.3 min)\n"}
+,{"stream_name":"stdout","time":647.778758162,"data":"  A3_lr fold 1/5: 0.40987\n"}
+,{"stream_name":"stdout","time":669.670483462,"data":"  A3_lr fold 2/5: 0.41401\n"}
+,{"stream_name":"stdout","time":690.885655479,"data":"  A3_lr fold 3/5: 0.40051\n"}
+,{"stream_name":"stdout","time":714.428400136,"data":"  A3_lr fold 4/5: 0.40350\n"}
+,{"stream_name":"stdout","time":736.710855633,"data":"  A3_lr fold 5/5: 0.40690\n"}
+,{"stream_name":"stdout","time":736.728985652,"data":"A3_lr: CV log loss = 0.40696  (1.9 min)\n"}
+,{"stream_name":"stdout","time":738.332979703,"data":"A3_blend: CV log loss = 0.40564  (blend {'A3_xgb': np.float64(0.383), 'A3_lr': np.float64(0.617)})\n"}
+,{"stream_name":"stdout","time":738.350327152,"data":"JOB DONE\n"}
+,{"stream_name":"stderr","time":743.40849607,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":743.40852839,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":743.641379875,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":743.641404737,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":744.480613411,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":745.406962654,"data":"[NbConvertApp] Writing 281006 bytes to __results__.html\n"}
+]

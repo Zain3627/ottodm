@@ -19,8 +19,8 @@ JOBS_DIR = ROOT / "kaggle_jobs"
 USER = "zaintamer"
 DS = f"{USER}/otto-stack-inputs"
 KAGGLE = str(ROOT / ".venv" / "bin" / "kaggle")
-GPU_JOBS = {"nn", "gbm", "nn2", "seq", "stk"}
-STACK_JOBS = {"seq", "stk"}     # level-2/3 jobs from src/project/stack_jobs.py
+GPU_JOBS = {"nn", "gbm", "nn2", "seq", "stk", "slimA", "slimB", "slimD"}
+STACK_JOBS = {"seq", "stk", "slimA", "slimB", "slimC", "slimD", "slimE"}     # level-2/3 jobs from src/project/stack_jobs.py
 DS_L1 = f"{USER}/otto-stack-l1"   # out-of-fold + test predictions of the level-1 models
 SUFFIX = "-v2"   # fresh kernel slugs: the first GPU kernels got stuck in the queue
 
@@ -70,7 +70,9 @@ open(f"{W}/project/__init__.py", "w").close()
 copied = []
 for src in glob.glob(f"{IN}/*.np[yz]") + glob.glob(f"{L1}/*.npy"):
     dst = f"{W}/artifacts/{os.path.basename(src)}"; shutil.copy(src, dst); copied.append(dst)
-os.environ.update(OTTO_ROOT=W, OTTO_DATA=COMP, OTTO_ART=f"{W}/artifacts", OTTO_SUB=f"{W}/subs")
+os.environ.update(OTTO_ROOT=W, OTTO_DATA=COMP, OTTO_ART=f"{W}/artifacts", OTTO_SUB=f"{W}/subs",
+                  OTTO_XGB_DEVICE="cuda" if shutil.which("nvidia-smi") else "cpu")
+print("xgb device:", os.environ["OTTO_XGB_DEVICE"])
 sys.path.insert(0, W)
 from project.stack_jobs import JOBS
 try:
@@ -183,5 +185,5 @@ if __name__ == "__main__":
     elif cmd == "status":
         status(args)
     elif cmd == "collect":
-        for j in args:
-            collect(j)
+        for j in [a for a in args if not a.startswith("--")]:
+            collect(j, submit="--no-submit" not in args)

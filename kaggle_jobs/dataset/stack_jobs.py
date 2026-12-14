@@ -108,3 +108,44 @@ def job_stk():
 
 
 JOBS = {"seq": job_seq, "stk": job_stk}
+
+
+# ---------------------------------------------------------------------------------------------
+# Architecture A: slim gate-into-stack (5 experts + 2 KNNs + MLP gate -> XGB + LogReg -> blend)
+# ---------------------------------------------------------------------------------------------
+SLIM_EXPERTS = ["X5_xgb_tuned_T", "G5_lgbm_tuned_T", "SB2_xgb_raw_K_T", "N6_mlp512x2_ansc_knn3_bag40", "SB5_mlp_log_K_T"]
+SLIM_KNN = ["Q5_knn256_T", "Q7_knn64_knnfeat"]
+
+
+def job_slimA():
+    """A1 (with plain gate) and A2 (no gate)."""
+    _, _, X, y, Xt, _ = load_data()
+    gate("A_gate", SLIM_EXPERTS, y)
+    final_models("A1", SLIM_EXPERTS + SLIM_KNN + ["A_gate"], y)
+    final_models("A2", SLIM_EXPERTS + SLIM_KNN, y)
+
+
+def job_slimB():
+    """A3 (gate with learned residual correction)."""
+    _, _, X, y, Xt, _ = load_data()
+    gate("A_gate_resid", SLIM_EXPERTS, y, residual=True)
+    final_models("A3", SLIM_EXPERTS + SLIM_KNN + ["A_gate_resid"], y)
+
+
+def job_slimC():
+    """A4: slim experts + KNNs + BOTH gates (plain and residual) as level-2 inputs."""
+    _, _, X, y, Xt, _ = load_data()
+    gate("A_gate", SLIM_EXPERTS, y)
+    gate("A_gate_resid", SLIM_EXPERTS, y, residual=True)
+    final_models("A4", SLIM_EXPERTS + SLIM_KNN + ["A_gate", "A_gate_resid"], y)
+
+
+def job_slimD():
+    """A5: six experts (slim five + M5 residual MLP) -> plain gate -> XGB + LogReg."""
+    _, _, X, y, Xt, _ = load_data()
+    experts = SLIM_EXPERTS + ["M5_resmlp_T_bag3"]
+    gate("A5_gate", experts, y)
+    final_models("A5", experts + SLIM_KNN + ["A5_gate"], y)
+
+
+JOBS.update(slimA=job_slimA, slimB=job_slimB, slimC=job_slimC, slimD=job_slimD, slimE=job_slimD)  # slimE = A5 on CPU

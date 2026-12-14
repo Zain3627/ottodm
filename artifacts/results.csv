@@ -137,3 +137,25 @@ K_stk_xgb10,Stack-K,0.4051,21.7,L2 XGB x10 seeds on T12 + honest experts + ctx
 K_min_xgb,Stack-K,0.40721,10.0,L2 XGB x5 seeds on 16 inputs + ctx
 K_min_lr,Stack-K,0.41103,2.7,L2 LogReg on 16 inputs + ctx
 K_min_blend,Stack-K,0.40531,0.0,"blend {'K_min_xgb': np.float64(0.655), 'K_min_lr': np.float64(0.345)}"
+A3_xgb,Stack-K,0.40933,7.3,L2 XGB x5 seeds on 8 inputs + ctx
+A3_lr,Stack-K,0.40696,1.9,L2 LogReg on 8 inputs + ctx
+A3_blend,Stack-K,0.40564,0.0,"blend {'A3_xgb': np.float64(0.383), 'A3_lr': np.float64(0.617)}"
+A1_xgb,Stack-K,0.40775,8.6,L2 XGB x5 seeds on 8 inputs + ctx
+A1_lr,Stack-K,0.40569,2.1,L2 LogReg on 8 inputs + ctx
+A1_blend,Stack-K,0.40421,0.0,"blend {'A1_xgb': np.float64(0.403), 'A1_lr': np.float64(0.597)}"
+A2_xgb,Stack-K,0.40807,9.3,L2 XGB x5 seeds on 7 inputs + ctx
+B1_manager,Stack-K,0.40645,3.1,"manager (KNN-informed router) over ['X5_xgb_tuned_T', 'G5_lgbm_tuned_T', 'N6_mlp512x2_ansc_knn3_bag40']"
+A2_lr,Stack-K,0.40652,6.9,L2 LogReg on 7 inputs + ctx
+A2_blend,Stack-K,0.40471,0.0,"blend {'A2_xgb': np.float64(0.436), 'A2_lr': np.float64(0.564)}"
+B1_final,Stack-K,0.40709,9.5,"final XGB x5 on ['X5_xgb_tuned_T', 'G5_lgbm_tuned_T', 'N6_mlp512x2_ansc_knn3_bag40'] + manager + KNN layer"
+B2_manager,Stack-K,0.40535,2.6,"manager (KNN-informed router) over ['X5_xgb_tuned_T', 'N6_mlp512x2_ansc_knn3_bag40', 'M5_resmlp_T_bag3']"
+B2_final,Stack-K,0.40623,8.1,"final XGB x5 on ['X5_xgb_tuned_T', 'N6_mlp512x2_ansc_knn3_bag40', 'M5_resmlp_T_bag3'] + manager + KNN layer"
+A5_gate,Stack-K,0.40178,3.5,Stage C gate over 6 honest experts {}
+A5_xgb,Stack-K,0.40625,42.4,L2 XGB x5 seeds on 9 inputs + ctx
+A5_lr,Stack-K,0.40415,1.8,L2 LogReg on 9 inputs + ctx
+A_gate,Stack-K,0.40311,4.4,Stage C gate over 5 honest experts {}
+A_gate_resid,Stack-K,0.40514,4.5,Stage C gate over 5 honest experts {'residual': True}
+A4_xgb,Stack-K,0.40889,48.3,L2 XGB x5 seeds on 9 inputs + ctx
+A4_lr,Stack-K,0.40615,2.1,L2 LogReg on 9 inputs + ctx
+A4_blend,Stack-K,0.40501,0.0,"blend {'A4_xgb': np.float64(0.36), 'A4_lr': np.float64(0.64)}"
+A5_blend,Stack-K,0.40263,0.0,"blend {'A5_xgb': np.float64(0.405), 'A5_lr': np.float64(0.595)}"

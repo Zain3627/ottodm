@@ -299,7 +299,7 @@ def xgb_model(params=None, num_round=5000, early_stop=100):
     import xgboost as xgb
 
     base = dict(objective="multi:softprob", num_class=N_CLASSES, eval_metric="mlogloss",
-                tree_method="hist", device="cuda", eta=0.05, max_depth=6,
+                tree_method="hist", device=os.environ.get("OTTO_XGB_DEVICE", "cuda"), eta=0.05, max_depth=6,
                 subsample=0.8, colsample_bytree=0.8, seed=SEED, verbosity=0)
     base.update(params or {})
 

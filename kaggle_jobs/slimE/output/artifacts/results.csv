@@ -1,0 +1,5 @@
+name,family,cv_logloss,minutes,note
+A5_gate,Stack-K,0.40178,3.5,Stage C gate over 6 honest experts {}
+A5_xgb,Stack-K,0.40625,42.4,L2 XGB x5 seeds on 9 inputs + ctx
+A5_lr,Stack-K,0.40415,1.8,L2 LogReg on 9 inputs + ctx
+A5_blend,Stack-K,0.40263,0.0,"blend {'A5_xgb': np.float64(0.405), 'A5_lr': np.float64(0.595)}"

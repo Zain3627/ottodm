@@ -1,0 +1,17 @@
+{
+ "id": "zaintamer/otto-l1-slimE-v2",
+ "title": "otto-l1-slimE-v2",
+ "code_file": "script.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "zaintamer/otto-stack-inputs",
+  "zaintamer/otto-stack-l1"
+ ],
+ "competition_sources": [
+  "otto-group-product-classification-challenge"
+ ]
+}

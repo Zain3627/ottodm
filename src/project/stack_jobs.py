@@ -108,3 +108,85 @@ def job_stk():
 
 
 JOBS = {"seq": job_seq, "stk": job_stk}
+
+
+# ---------------------------------------------------------------------------------------------
+# Architecture A: slim gate-into-stack (5 experts + 2 KNNs + MLP gate -> XGB + LogReg -> blend)
+# ---------------------------------------------------------------------------------------------
+SLIM_EXPERTS = ["X5_xgb_tuned_T", "G5_lgbm_tuned_T", "SB2_xgb_raw_K_T", "N6_mlp512x2_ansc_knn3_bag40", "SB5_mlp_log_K_T"]
+SLIM_KNN = ["Q5_knn256_T", "Q7_knn64_knnfeat"]
+
+
+def job_slimA():
+    """A1 (with plain gate) and A2 (no gate)."""
+    _, _, X, y, Xt, _ = load_data()
+    gate("A_gate", SLIM_EXPERTS, y)
+    final_models("A1", SLIM_EXPERTS + SLIM_KNN + ["A_gate"], y)
+    final_models("A2", SLIM_EXPERTS + SLIM_KNN, y)
+
+
+def job_slimB():
+    """A3 (gate with learned residual correction)."""
+    _, _, X, y, Xt, _ = load_data()
+    gate("A_gate_resid", SLIM_EXPERTS, y, residual=True)
+    final_models("A3", SLIM_EXPERTS + SLIM_KNN + ["A_gate_resid"], y)
+
+
+def job_slimC():
+    """A4: slim experts + KNNs + BOTH gates (plain and residual) as level-2 inputs."""
+    _, _, X, y, Xt, _ = load_data()
+    gate("A_gate", SLIM_EXPERTS, y)
+    gate("A_gate_resid", SLIM_EXPERTS, y, residual=True)
+    final_models("A4", SLIM_EXPERTS + SLIM_KNN + ["A_gate", "A_gate_resid"], y)
+
+
+def job_slimD():
+    """A5: six experts (slim five + M5 residual MLP) -> plain gate -> XGB + LogReg."""
+    _, _, X, y, Xt, _ = load_data()
+    experts = SLIM_EXPERTS + ["M5_resmlp_T_bag3"]
+    gate("A5_gate", experts, y)
+    final_models("A5", experts + SLIM_KNN + ["A5_gate"], y)
+
+
+JOBS.update(slimA=job_slimA, slimB=job_slimB, slimC=job_slimC, slimD=job_slimD, slimE=job_slimD)  # slimE = A5 on CPU
+
+
+# ---------------------------------------------------------------------------------------------
+# Very simple design: KNN layer -> MANAGER (MLP gate reading only KNN info) -> 3 best single
+# models -> ONE final XGBoost.
+# ---------------------------------------------------------------------------------------------
+MGR_KNN = ["Q5_knn256_T", "Q7_knn64_knnfeat"]
+
+
+def manager(name, experts, y):
+    """MLP manager: context = KNN distances (3 spaces) + 2 best KNN probabilities + t-SNE + row stats.
+    It routes on the KNN information only (gate_sees_probs=False)."""
+    P, Pt = l1_probs(experts)
+    K, Kt = l1_probs(MGR_KNN)
+    C, Ct = context(CTX)
+    C, Ct = t_standard(np.hstack([C, K.reshape(len(K), -1)]), np.hstack([Ct, Kt.reshape(len(Kt), -1)]))
+    A = np.hstack([C, np.log(P).reshape(len(P), -1)]).astype(np.float32)
+    At = np.hstack([Ct, np.log(Pt).reshape(len(Pt), -1)]).astype(np.float32)
+    return run_cv(name, gated_model(C.shape[1], len(experts), hidden=(128,), dropout=0.3, epochs=25, n_bags=5,
+                                    gate_sees_probs=False),
+                  A, y, At, family=FAM, note=f"manager (KNN-informed router) over {experts}")
+
+
+def simple_final(tag, experts, y):
+    manager(f"{tag}_manager", experts, y)
+    A, At = design(experts + [f"{tag}_manager"] + MGR_KNN)
+    run_cv(f"{tag}_final", bagged_xgb(), A, y, At, family=FAM,
+           note=f"final XGB x5 on {experts} + manager + KNN layer")
+
+
+def job_mgr1():
+    _, _, X, y, Xt, _ = load_data()
+    simple_final("B1", ["X5_xgb_tuned_T", "G5_lgbm_tuned_T", "N6_mlp512x2_ansc_knn3_bag40"], y)
+
+
+def job_mgr2():
+    _, _, X, y, Xt, _ = load_data()
+    simple_final("B2", ["X5_xgb_tuned_T", "N6_mlp512x2_ansc_knn3_bag40", "M5_resmlp_T_bag3"], y)
+
+
+JOBS.update(mgr1=job_mgr1, mgr2=job_mgr2)
