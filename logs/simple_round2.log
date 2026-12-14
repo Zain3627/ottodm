@@ -1,0 +1,29 @@
+  T11_xgb fold 1/5: 0.41025
+  T11_xgb fold 2/5: 0.41314
+  T11_xgb fold 3/5: 0.40185
+  T11_xgb fold 4/5: 0.40285
+  T11_xgb fold 5/5: 0.40688
+T11_xgb: CV log loss = 0.40699  (2.4 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.41MB/s]']
+  T12_xgb fold 1/5: 0.40648
+  T12_xgb fold 2/5: 0.41330
+  T12_xgb fold 3/5: 0.40037
+  T12_xgb fold 4/5: 0.40188
+  T12_xgb fold 5/5: 0.40331
+T12_xgb: CV log loss = 0.40507  (2.5 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.43MB/s]']
+  T7_xgbbag5 fold 1/5: 0.40876
+  T7_xgbbag5 fold 2/5: 0.41516
+  T7_xgbbag5 fold 3/5: 0.40179
+  T7_xgbbag5 fold 4/5: 0.40221
+  T7_xgbbag5 fold 5/5: 0.40449
+T7_xgbbag5: CV log loss = 0.40648  (11.9 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.20MB/s]']
+  T11_xgbbag5 fold 1/5: 0.40898
+  T11_xgbbag5 fold 2/5: 0.41218
+  T11_xgbbag5 fold 3/5: 0.40073
+  T11_xgbbag5 fold 4/5: 0.40243
+  T11_xgbbag5 fold 5/5: 0.40569
+T11_xgbbag5: CV log loss = 0.40600  (11.7 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:06<00:00, 1.85MB/s]']
+ROUND DONE

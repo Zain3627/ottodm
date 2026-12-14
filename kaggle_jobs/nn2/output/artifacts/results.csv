@@ -1,0 +1,3 @@
+name,family,cv_logloss,minutes,note
+N5_mlp512x2_logT_bag40,L1x-NN,0.44808,42.6,"512-512 on log+tSNE, bag 40"
+N6_mlp512x2_ansc_knn3_bag40,L1x-NN,0.42532,42.1,"512-512 on ansc + knn-dist (3 spaces), bag 40"

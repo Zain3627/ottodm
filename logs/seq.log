@@ -1,0 +1,39 @@
+STAGE B DONE 18:13:05
+  SC1_gate fold 1/5: 0.41526
+  SC1_gate fold 2/5: 0.42008
+  SC1_gate fold 3/5: 0.40837
+  SC1_gate fold 4/5: 0.41155
+  SC1_gate fold 5/5: 0.41200
+SC1_gate: CV log loss = 0.41346  (1.6 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.58MB/s]']
+  SC2_gate_perclass fold 1/5: 0.41463
+  SC2_gate_perclass fold 2/5: 0.42098
+  SC2_gate_perclass fold 3/5: 0.41008
+  SC2_gate_perclass fold 4/5: 0.41307
+  SC2_gate_perclass fold 5/5: 0.41373
+SC2_gate_perclass: CV log loss = 0.41450  (1.8 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.59MB/s]']
+  SC3_gate_resid fold 1/5: 0.41951
+  SC3_gate_resid fold 2/5: 0.42234
+  SC3_gate_resid fold 3/5: 0.41032
+  SC3_gate_resid fold 4/5: 0.41550
+  SC3_gate_resid fold 5/5: 0.41558
+SC3_gate_resid: CV log loss = 0.41665  (1.9 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.56MB/s]']
+  SC4_gate_ctx_only fold 1/5: 0.41447
+  SC4_gate_ctx_only fold 2/5: 0.42086
+  SC4_gate_ctx_only fold 3/5: 0.40883
+  SC4_gate_ctx_only fold 4/5: 0.41238
+  SC4_gate_ctx_only fold 5/5: 0.41248
+SC4_gate_ctx_only: CV log loss = 0.41381  (1.5 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.57MB/s]']
+  SD1_xgb fold 1/5: 0.42298
+  SD1_xgb fold 2/5: 0.42830
+  SD1_xgb fold 3/5: 0.41829
+  SD1_xgb fold 4/5: 0.42248
+  SD1_xgb fold 5/5: 0.42190
+SD1_xgb: CV log loss = 0.42279  (7.1 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.58MB/s]']
+  SD2_lr fold 1/5: 0.41874
+  SD2_lr fold 2/5: 0.42288
+  SD2_lr fold 3/5: 0.41103

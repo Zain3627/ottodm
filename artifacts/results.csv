@@ -1,0 +1,139 @@
+name,family,cv_logloss,minutes,note
+A1_xgb_raw_default,A: XGBoost,0.46421,3.8,"raw, eta .1, depth 6"
+A2_xgb_raw_tuned,A: XGBoost,0.45664,16.2,"raw, tuned"
+A3_xgb_raw_tfidf_tuned,A: XGBoost,0.45095,48.3,"raw+tfidf, tuned"
+B1_mlp_small_log,B: Neural net,0.50401,0.8,"1x256, log"
+B2_mlp_deep_anscombe,B: Neural net,0.46778,3.6,"1024-512-256, anscombe"
+B3_mlp_deep_bag5,B: Neural net,0.46305,17.9,B2 bagged x5
+C1_knn16_log,C: KNN,0.73907,1.0,"k=16, euclid, log-std"
+C2_knn64_log,C: KNN,0.63972,1.2,"k=64, euclid, log-std"
+C3_knn64_tfidf_cos,C: KNN,0.6449,7.2,"k=64, cosine, tfidf"
+E1_et_calibrated,Extra,0.48837,3.2,"ExtraTrees+isotonic, raw"
+E2_rf_calibrated,Extra,0.51474,1.5,"RandomForest+isotonic, raw"
+E3_logreg_log,Extra,0.63481,0.9,"LogReg, log-std"
+L2_xgb,Level-2,0.42157,6.8,XGB on L1 probs + tSNE + knn-dist + log
+L2_mlp,Level-2,0.43425,5.1,bagged MLP on same features
+M1_mlp_1x256,MLP,0.50411,0.7,"1x256, log_std"
+M2_mlp_2x512,MLP,0.46354,2.0,"512-512 BN, ansc"
+G1_lgbm_default,LightGBM,0.46342,4.4,"raw, 31 leaves, lr .05"
+M3_mlp_3layer,MLP,0.46778,3.2,"1024-512-256, ansc"
+G2_lgbm_127leaves,LightGBM,0.46235,3.8,"raw, 127 leaves"
+M4_mlp_4layer_T,MLP,0.46317,4.7,"2048-1024-512-256, ansc+tSNE"
+G3_lgbm_tuned,LightGBM,0.45293,18.6,"raw, tuned"
+M5_resmlp_T_bag3,MLP,0.45143,29.0,"residual 4x768, ansc+tSNE, bag 3"
+K1_knn8_log,KNN,0.94713,2.2,"k=8, euclid, log_std"
+G4_lgbm_tuned_tfidf,LightGBM,0.45581,15.4,"raw+tfidf, tuned"
+K2_knn32_log,KNN,0.65449,2.4,"k=32, euclid, log_std"
+K3_knn128_log,KNN,0.6612,2.8,"k=128, euclid, log_std"
+G5_lgbm_tuned_T,LightGBM,0.42946,12.1,"raw+tSNE, tuned"
+K4_knn64_tfidf_cos,KNN,0.64446,19.3,"k=64, cosine, tfidf"
+K5_knn64_tsne,KNN,0.60944,1.6,"k=64, euclid, t-SNE maps only"
+K6_knn64_log_T,KNN,0.61602,3.0,"k=64, euclid, log_std + t-SNE"
+G6_lgbm_tuned_tfidf_T,LightGBM,0.43403,18.0,"raw+tfidf+tSNE, tuned"
+R1_rf100_default,RandomForest,0.58616,1.3,"100 trees, sqrt, leaf 1"
+R2_rf300_mf03,RandomForest,0.55553,3.6,"300 trees, mf .3, leaf 2"
+R3_rf300_calibrated,RandomForest,0.50828,7.4,R2 + isotonic
+R4_rf300_cal_T,RandomForest,0.45593,11.0,R3 on raw+tSNE
+R5_rf300_cal_tfidf_T,RandomForest,0.45594,22.2,R3 on raw+tfidf+tSNE
+X1_xgb_default,XGBoost,0.46421,1.9,"raw, eta .1, depth 6"
+X2_xgb_shallow,XGBoost,0.47245,2.8,"raw, eta .1, depth 4"
+X3_xgb_tuned,XGBoost,0.45621,6.2,"raw, tuned depth 9"
+X4_xgb_tuned_tfidf,XGBoost,0.45304,8.3,"raw+tfidf, tuned"
+X5_xgb_tuned_T,XGBoost,0.42739,4.5,"raw+tSNE, tuned"
+X6_xgb_tuned_tfidf_T,XGBoost,0.42984,6.9,"raw+tfidf+tSNE, tuned"
+S1_lr_all,Stack-L2,0.41824,3.6,LogReg on log-probs of all(28)
+S5_gate_all,Stack-L2,0.4177,1.9,gated MoE gate over all(28)
+S6_gate_perclass_all,Stack-L2,0.42375,2.0,gated MoE gate_perclass over all(28)
+S7_gate_perclass_resid_all,Stack-L2,0.43728,2.6,gated MoE gate_perclass_resid over all(28)
+S4_mlp_ctx_all,Stack-L2,0.41696,5.8,MLP on log-probs of all(28) + ctx
+S2_xgb_probs_all,Stack-L2,0.41127,3.9,XGB on probs of all(28)
+E1_nb_raw,L1x-Other,2.75227,0.0,"multinomial Naive Bayes, raw counts"
+E2_nb_tfidf,L1x-Other,0.80126,0.0,"multinomial NB, tfidf"
+E3_lr_tfidf,L1x-Other,0.60726,0.9,LogReg tfidf
+E4_svm_tfidf_cal,L1x-Other,0.65759,1.6,"LinearSVC tfidf, sigmoid-calibrated"
+E5_lr_logknnT,L1x-Other,0.48121,1.9,LogReg on log+knn+tSNE
+E6_et_cal_T_knn,L1x-Other,0.43915,12.0,ExtraTrees calibrated raw+tSNE+knn
+SP1_xgb_234,Specialist,0.53422,3.0,"XGB on raw+tSNE+knn, trained on classes 2/3/4 only | score = log loss on classes [2, 3, 4] only"
+T1_xgb,SimpleStack,0.42215,0.9,L2 XGB: XGB+MLP probs only [2 L1 models]
+T4_xgb,SimpleStack,0.40863,1.6,L2 XGB: XGB+MLP + knn-dist(3 spaces) + tSNE + row stats (no KNN probs) [2 L1 models]
+KR2_raw,KNN-block,2.39266,0.5,KNN k=2 on raw
+KR4_raw,KNN-block,1.48982,0.5,KNN k=4 on raw
+KR8_raw,KNN-block,1.00622,0.5,KNN k=8 on raw
+KR16_raw,KNN-block,0.77182,0.5,KNN k=16 on raw
+KR32_raw,KNN-block,0.67699,0.5,KNN k=32 on raw
+KR64_raw,KNN-block,0.65448,0.5,KNN k=64 on raw
+KR128_raw,KNN-block,0.65746,0.5,KNN k=128 on raw
+KR256_raw,KNN-block,0.6931,0.5,KNN k=256 on raw
+KR512_raw,KNN-block,0.74614,0.5,KNN k=512 on raw
+KR1024_raw,KNN-block,0.82258,0.5,KNN k=1024 on raw
+T4_mlp,SimpleStack,0.42672,5.3,L2 MLP: XGB+MLP + knn-dist(3 spaces) + tSNE + row stats (no KNN probs) [2 L1 models]
+T3_xgb,SimpleStack,0.40938,2.2,L2 XGB: XGB+MLP + 10 KNN + knn-dist(3 spaces) + tSNE + row stats [12 L1 models]
+T2_xgb,SimpleStack,0.41872,1.4,L2 XGB: XGB+MLP + 10 multi-scale KNN [12 L1 models]
+T6_xgb,SimpleStack,0.41493,2.4,L2 XGB: XGB only + KNN block + dists [11 L1 models]
+T7_xgb,SimpleStack,0.408,2.6,L2 XGB: T3 + LightGBM + ExtraTrees [14 L1 models]
+Q1_knn2_log,L1x-KNN,2.29035,3.0,k=2 log_std
+Q2_knn4_log,L1x-KNN,1.42601,3.0,k=4 log_std
+Q3_knn16_T,L1x-KNN,0.81216,1.6,k=16 tSNE
+Q4_knn256_log,L1x-KNN,0.70804,4.5,k=256 log_std
+Q5_knn256_T,L1x-KNN,0.57487,3.0,k=256 tSNE
+Q6_knn32_tfidf_cos,L1x-KNN,0.68629,10.7,k=32 cosine tfidf
+Q7_knn64_knnfeat,L1x-KNN,0.58852,2.2,k=64 on knn-dist features
+Z1_xgb_raw_T_knn3,L1-dist,0.4193,5.5,XGB tuned on raw + tSNE + knn-dist (3 spaces)
+T8_xgb,SimpleStack,0.4075,5.0,"L2 XGB: T4 + 2 best KNNs (tSNE k=256, knn-feat k=64) [4 L1 models]"
+T4_sweep_b,L2-sweep,0.40897,4.6,"T4 L2 XGB {'eta': 0.04, 'max_depth': 4, 'min_child_weight': 6, 'subsample': 0.8, 'colsample_bytree': 0.35, 'gamma': 0.5, 'reg_lambda': 3}"
+Z2_mlp_log_T_knn3_bag3,L1-dist,0.427,6.8,"MLP 1024-512-256 on log + tSNE + knn-dist (3 spaces), bag 3"
+T4_sweep_c,L2-sweep,0.41031,2.1,"T4 L2 XGB {'eta': 0.04, 'max_depth': 6, 'min_child_weight': 10, 'subsample': 0.8, 'colsample_bytree': 0.35, 'gamma': 1.0, 'reg_lambda': 5}"
+T4_sweep_d,L2-sweep,0.41047,1.8,"T4 L2 XGB {'eta': 0.04, 'max_depth': 5, 'min_child_weight': 6, 'subsample': 0.7, 'colsample_bytree': 0.2, 'gamma': 0.5, 'reg_lambda': 3}"
+T4_sweep_e,L2-sweep,0.40883,1.6,"T4 L2 XGB {'eta': 0.04, 'max_depth': 5, 'min_child_weight': 6, 'subsample': 0.8, 'colsample_bytree': 0.5, 'gamma': 0.5, 'reg_lambda': 3}"
+T9_xgb,SimpleStack,0.41746,1.4,L2 XGB: dist-aware XGB+MLP + dists [2 L1 models]
+T10_xgb,SimpleStack,0.40783,1.5,L2 XGB: X5+M5+Z1+Z2 + dists [4 L1 models]
+T11_xgb,SimpleStack,0.40699,2.4,L2 XGB: XGB+MLP + KNN family (10 scales raw + tSNE k=256 + knn-feat k=64) + dists [14 L1 models]
+T12_xgb,SimpleStack,0.40507,2.5,L2 XGB: T7 + 2 best KNNs [16 L1 models]
+T7_xgbbag5,SimpleStack,0.40648,11.9,L2 XGB bagged x5 seeds: T3 + LightGBM + ExtraTrees [14 L1 models]
+T11_xgbbag5,SimpleStack,0.406,11.7,L2 XGB bagged x5 seeds: XGB+MLP + KNN family (10 scales raw + tSNE k=256 + knn-feat k=64) + dists [14 L1 models]
+T13_xgb,SimpleStack,0.40707,2.6,L2 XGB: T11 + k-means distance features [14 L1 models]
+B1_mlp512x2_ansc_bag15,L1-dist,0.45154,18.8,"MLP 512-512 on ansc_std (M2 architecture), bagged x15"
+T12_lr,SimpleStack,0.40902,9.0,L2 LogReg: T7 + 2 best KNNs [16 L1 models]
+T12_et,SimpleStack,0.41404,17.0,L2 ExtraTrees calibrated: T7 + 2 best KNNs [16 L1 models]
+B2_mlp512x2_logT_bag15,L1-dist,0.44865,24.1,"MLP 512-512 on log + tSNE, bagged x15"
+SB1_xgb_raw_K,Seq,0.42626,3.9,Stage B: XGB on raw + Stage-A KNN probs + KNN dists
+SB3_lgbm_raw_K_T,Seq,0.42794,7.0,Stage B: LightGBM on raw + Stage-A + tSNE
+SB2_xgb_raw_K_T,Seq,0.42485,4.4,Stage B: XGB on raw + Stage-A + tSNE
+SB5_mlp_log_K_T,Seq,0.44097,9.0,"Stage B: MLP 512-512 on log + Stage-A + tSNE, bag 5"
+N1_mlp_log_bag10,L1x-NN,0.46696,10.3,"512-256 on log_std, bag 10"
+N2_mlp_tfidf_bag5,L1x-NN,0.47554,5.1,"1024-512 on tfidf, bag 5"
+N3_mlp_logknnT_bag5,L1x-NN,0.44065,8.5,"1024-512-256 on log+knn+tSNE, bag 5"
+N4_resmlp_ansc_knnT_bag5,L1x-NN,0.44164,22.2,"residual 3x1024 on ansc+knn+tSNE, bag 5"
+SC1_gate_v2,Seq,0.40131,2.3,Stage C: MLP gate over v2 (5 experts) 
+SC2_gate_perclass_v2,Seq,0.40258,2.0,Stage C: MLP gate over v2 (5 experts) {'per_class': True}
+SC3_gate_resid_v2,Seq,0.4024,2.0,Stage C: MLP gate over v2 (5 experts) {'residual': True}
+SB4_et_raw_K_T,Seq,0.43963,18.6,Stage B: ExtraTrees calibrated on raw + Stage-A + tSNE
+SC4_gate_ctx_only_v2,Seq,0.40167,1.5,Stage C: MLP gate over v2 (5 experts) {'gate_sees_probs': False}
+SC1_gate,Seq,0.41346,1.6,Stage C: MLP gate over v1 (4 experts) 
+SC2_gate_perclass,Seq,0.4145,1.8,Stage C: MLP gate over v1 (4 experts) {'per_class': True}
+SC3_gate_resid,Seq,0.41665,1.9,Stage C: MLP gate over v1 (4 experts) {'residual': True}
+SC4_gate_ctx_only,Seq,0.41381,1.5,Stage C: MLP gate over v1 (4 experts) {'gate_sees_probs': False}
+SD1_xgb_v2,Seq,0.4074,9.0,Stage D: XGB (3 seeds) on experts + SC1_gate_v2 + ctx
+SD1_xgb,Seq,0.42279,7.1,Stage D: XGB (3 seeds) on experts + SC1_gate + ctx
+SD2_lr_v2,Seq,0.40377,7.1,Stage D: LogReg on experts + SC1_gate_v2 + ctx
+SC1_gate_v3,Seq,0.40149,1.9,Stage C: MLP gate over v3 (6 experts) 
+N5_mlp512x2_logT_bag40,L1x-NN,0.44808,42.6,"512-512 on log+tSNE, bag 40"
+N6_mlp512x2_ansc_knn3_bag40,L1x-NN,0.42532,42.1,"512-512 on ansc + knn-dist (3 spaces), bag 40"
+T14_xgb,SimpleStack,0.40479,2.5,L2 XGB: T12 + N6 (MLP bag40 with knn-dist) [17 L1 models]
+N7_mlp512x2_log_knn3T_bag20,L1-dist,0.42747,25.8,"MLP 512-512 on log + knn-dist (3 spaces) + tSNE, bagged x20 (N6 sibling, different input)"
+T15_xgb,SimpleStack,0.40514,2.4,L2 XGB: T14 + N7 (second bagged MLP with knn-dist) [18 L1 models]
+K_gate,Stack-K,0.4018,2.1,Stage C gate over 6 honest experts {}
+K_gate_resid,Stack-K,0.40358,2.2,Stage C gate over 6 honest experts {'residual': True}
+K_seq_xgb,Stack-K,0.40629,10.7,L2 XGB x5 seeds on 21 inputs + ctx
+K_seq_lr,Stack-K,0.40868,3.2,L2 LogReg on 21 inputs + ctx
+K_seq_blend,Stack-K,0.40419,0.0,"blend {'K_seq_xgb': np.float64(0.61), 'K_seq_lr': np.float64(0.39)}"
+K_seq_min_xgb,Stack-K,0.40792,9.6,L2 XGB x5 seeds on 17 inputs + ctx
+K_seq_min_lr,Stack-K,0.41058,2.9,L2 LogReg on 17 inputs + ctx
+K_seq_min_blend,Stack-K,0.40596,0.0,"blend {'K_seq_min_xgb': np.float64(0.623), 'K_seq_min_lr': np.float64(0.377)}"
+K_stk_xgb,Stack-K,0.40527,11.1,L2 XGB x5 seeds on 20 inputs + ctx
+K_stk_lr,Stack-K,0.40835,3.0,L2 LogReg on 20 inputs + ctx
+K_stk_blend,Stack-K,0.40329,0.0,"blend {'K_stk_xgb': np.float64(0.634), 'K_stk_lr': np.float64(0.366)}"
+K_stk_xgb10,Stack-K,0.4051,21.7,L2 XGB x10 seeds on T12 + honest experts + ctx
+K_min_xgb,Stack-K,0.40721,10.0,L2 XGB x5 seeds on 16 inputs + ctx
+K_min_lr,Stack-K,0.41103,2.7,L2 LogReg on 16 inputs + ctx
+K_min_blend,Stack-K,0.40531,0.0,"blend {'K_min_xgb': np.float64(0.655), 'K_min_lr': np.float64(0.345)}"

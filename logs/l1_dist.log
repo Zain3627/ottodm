@@ -1,0 +1,15 @@
+  Z1_xgb_raw_T_knn3 fold 1/5: 0.42164
+  Z1_xgb_raw_T_knn3 fold 2/5: 0.42629
+  Z1_xgb_raw_T_knn3 fold 3/5: 0.41725
+  Z1_xgb_raw_T_knn3 fold 4/5: 0.41394
+  Z1_xgb_raw_T_knn3 fold 5/5: 0.41737
+Z1_xgb_raw_T_knn3: CV log loss = 0.41930  (5.5 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.46MB/s]']
+  Z2_mlp_log_T_knn3_bag3 fold 1/5: 0.43309
+  Z2_mlp_log_T_knn3_bag3 fold 2/5: 0.43291
+  Z2_mlp_log_T_knn3_bag3 fold 3/5: 0.42178
+  Z2_mlp_log_T_knn3_bag3 fold 4/5: 0.42494
+  Z2_mlp_log_T_knn3_bag3 fold 5/5: 0.42228
+Z2_mlp_log_T_knn3_bag3: CV log loss = 0.42700  (6.8 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.46MB/s]']
+L1DIST DONE

@@ -604,10 +604,30 @@ def _kaggle_bin():
     return str(cand) if cand.exists() else shutil.which("kaggle")
 
 
+PENDING = SUB_DIR / "pending_submissions.tsv"
+
+
 def kaggle_submit(path, message):
+    """Submit to Kaggle. If it fails (e.g. the daily limit is reached), queue it in
+    submissions/pending_submissions.tsv; submit_pending() uploads the queue later."""
     out = subprocess.run([_kaggle_bin(), "competitions", "submit", "-c", COMPETITION,
                           "-f", str(path), "-m", message[:500]], capture_output=True, text=True)
-    print("kaggle:", (out.stdout + out.stderr).strip().splitlines()[-1:], flush=True)
+    text = (out.stdout + out.stderr).strip()
+    print("kaggle:", text.splitlines()[-1:], flush=True)
+    if out.returncode != 0 or "error" in text.lower():
+        with open(PENDING, "a") as f:
+            f.write(f"{path}\t{message[:500]}\n")
+        print("  -> queued in", PENDING.name, flush=True)
+
+
+def submit_pending():
+    """Upload queued submissions (after the daily limit has reset)."""
+    if not PENDING.exists():
+        return
+    rows = [l.rstrip("\n").split("\t", 1) for l in PENDING.read_text().splitlines() if l.strip()]
+    PENDING.unlink()
+    for path, msg in rows:
+        kaggle_submit(path, msg)
 
 
 def kaggle_scores():

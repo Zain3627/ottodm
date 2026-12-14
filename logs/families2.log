@@ -1,0 +1,45 @@
+=== LightGBM start 11:25:22
+  G1_lgbm_default fold 1/5: 0.46440
+  G1_lgbm_default fold 2/5: 0.47380
+  G1_lgbm_default fold 3/5: 0.45346
+  G1_lgbm_default fold 4/5: 0.46081
+  G1_lgbm_default fold 5/5: 0.46465
+G1_lgbm_default: CV log loss = 0.46342  (4.4 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.62MB/s]']
+  G2_lgbm_127leaves fold 1/5: 0.46208
+  G2_lgbm_127leaves fold 2/5: 0.47531
+  G2_lgbm_127leaves fold 3/5: 0.45387
+  G2_lgbm_127leaves fold 4/5: 0.45628
+  G2_lgbm_127leaves fold 5/5: 0.46419
+G2_lgbm_127leaves: CV log loss = 0.46235  (3.8 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.53MB/s]']
+  G3_lgbm_tuned fold 1/5: 0.45696
+  G3_lgbm_tuned fold 2/5: 0.46216
+  G3_lgbm_tuned fold 3/5: 0.44473
+  G3_lgbm_tuned fold 4/5: 0.44615
+  G3_lgbm_tuned fold 5/5: 0.45467
+G3_lgbm_tuned: CV log loss = 0.45293  (18.6 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.63MB/s]']
+  G4_lgbm_tuned_tfidf fold 1/5: 0.45931
+  G4_lgbm_tuned_tfidf fold 2/5: 0.46479
+  G4_lgbm_tuned_tfidf fold 3/5: 0.44673
+  G4_lgbm_tuned_tfidf fold 4/5: 0.45080
+  G4_lgbm_tuned_tfidf fold 5/5: 0.45742
+G4_lgbm_tuned_tfidf: CV log loss = 0.45581  (15.4 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.58MB/s]']
+  G5_lgbm_tuned_T fold 1/5: 0.43123
+  G5_lgbm_tuned_T fold 2/5: 0.43938
+  G5_lgbm_tuned_T fold 3/5: 0.42306
+  G5_lgbm_tuned_T fold 4/5: 0.42296
+  G5_lgbm_tuned_T fold 5/5: 0.43068
+G5_lgbm_tuned_T: CV log loss = 0.42946  (12.1 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.43MB/s]']
+  G6_lgbm_tuned_tfidf_T fold 1/5: 0.43613
+  G6_lgbm_tuned_tfidf_T fold 2/5: 0.44415
+  G6_lgbm_tuned_tfidf_T fold 3/5: 0.42691
+  G6_lgbm_tuned_tfidf_T fold 4/5: 0.42810
+  G6_lgbm_tuned_tfidf_T fold 5/5: 0.43484
+G6_lgbm_tuned_tfidf_T: CV log loss = 0.43403  (18.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.55MB/s]']
+family LightGBM done
+=== LightGBM exit 12:38:52

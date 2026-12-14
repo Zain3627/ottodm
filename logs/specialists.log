@@ -1,0 +1,8 @@
+  SP1_xgb_234 fold 1/5 in-cluster: 0.52672
+  SP1_xgb_234 fold 2/5 in-cluster: 0.52930
+  SP1_xgb_234 fold 3/5 in-cluster: 0.53084
+  SP1_xgb_234 fold 4/5 in-cluster: 0.54752
+  SP1_xgb_234 fold 5/5 in-cluster: 0.53670
+SP1_xgb_234: in-cluster log loss = 0.53422
+  SP2_resmlp_234 fold 1/5 in-cluster: 0.57072
+  SP2_resmlp_234 fold 2/5 in-cluster: 0.56027

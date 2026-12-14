@@ -1,0 +1,50 @@
+  SC1_gate_v2 fold 1/5: 0.40229
+  SC1_gate_v2 fold 2/5: 0.41009
+  SC1_gate_v2 fold 3/5: 0.39753
+  SC1_gate_v2 fold 4/5: 0.39715
+  SC1_gate_v2 fold 5/5: 0.39951
+SC1_gate_v2: CV log loss = 0.40131  (2.3 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:06<00:00, 1.83MB/s]']
+  SC2_gate_perclass_v2 fold 1/5: 0.40327
+  SC2_gate_perclass_v2 fold 2/5: 0.41229
+  SC2_gate_perclass_v2 fold 3/5: 0.39743
+  SC2_gate_perclass_v2 fold 4/5: 0.39924
+  SC2_gate_perclass_v2 fold 5/5: 0.40067
+SC2_gate_perclass_v2: CV log loss = 0.40258  (2.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.52MB/s]']
+  SC3_gate_resid_v2 fold 1/5: 0.40305
+  SC3_gate_resid_v2 fold 2/5: 0.41185
+  SC3_gate_resid_v2 fold 3/5: 0.39702
+  SC3_gate_resid_v2 fold 4/5: 0.39937
+  SC3_gate_resid_v2 fold 5/5: 0.40072
+SC3_gate_resid_v2: CV log loss = 0.40240  (2.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.36MB/s]']
+  SC4_gate_ctx_only_v2 fold 1/5: 0.40333
+  SC4_gate_ctx_only_v2 fold 2/5: 0.40933
+  SC4_gate_ctx_only_v2 fold 3/5: 0.39782
+  SC4_gate_ctx_only_v2 fold 4/5: 0.39803
+  SC4_gate_ctx_only_v2 fold 5/5: 0.39982
+SC4_gate_ctx_only_v2: CV log loss = 0.40167  (1.5 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.58MB/s]']
+  SD1_xgb_v2 fold 1/5: 0.40848
+  SD1_xgb_v2 fold 2/5: 0.41534
+  SD1_xgb_v2 fold 3/5: 0.40249
+  SD1_xgb_v2 fold 4/5: 0.40595
+  SD1_xgb_v2 fold 5/5: 0.40475
+SD1_xgb_v2: CV log loss = 0.40740  (9.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.60MB/s]']
+  SD2_lr_v2 fold 1/5: 0.40558
+  SD2_lr_v2 fold 2/5: 0.41274
+  SD2_lr_v2 fold 3/5: 0.39819
+  SD2_lr_v2 fold 4/5: 0.40003
+  SD2_lr_v2 fold 5/5: 0.40229
+SD2_lr_v2: CV log loss = 0.40377  (7.1 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.56MB/s]']
+final blend {'SD1_xgb_v2': np.float64(0.018), 'SD2_lr_v2': np.float64(0.33), 'SC1_gate_v2': np.float64(0.652)} arith 0.40026
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.53MB/s]']
+  SC1_gate_v3 fold 1/5: 0.40262
+  SC1_gate_v3 fold 2/5: 0.41043
+  SC1_gate_v3 fold 3/5: 0.39762
+  SC1_gate_v3 fold 4/5: 0.39726
+  SC1_gate_v3 fold 5/5: 0.39953
+SC1_gate_v3: CV log loss = 0.40149  (1.9 min)

@@ -1,0 +1,45 @@
+=== XGBoost-refit start 13:51:47
+  X1_xgb_default fold 1/5: 0.46980
+  X1_xgb_default fold 2/5: 0.47267
+  X1_xgb_default fold 3/5: 0.45592
+  X1_xgb_default fold 4/5: 0.45705
+  X1_xgb_default fold 5/5: 0.46559
+X1_xgb_default: CV log loss = 0.46421  (1.9 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.59MB/s]']
+  X2_xgb_shallow fold 1/5: 0.47812
+  X2_xgb_shallow fold 2/5: 0.48164
+  X2_xgb_shallow fold 3/5: 0.46025
+  X2_xgb_shallow fold 4/5: 0.46691
+  X2_xgb_shallow fold 5/5: 0.47531
+X2_xgb_shallow: CV log loss = 0.47245  (2.8 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:07<00:00, 1.80MB/s]']
+  X3_xgb_tuned fold 1/5: 0.45966
+  X3_xgb_tuned fold 2/5: 0.46165
+  X3_xgb_tuned fold 3/5: 0.44897
+  X3_xgb_tuned fold 4/5: 0.45337
+  X3_xgb_tuned fold 5/5: 0.45742
+X3_xgb_tuned: CV log loss = 0.45621  (6.2 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.56MB/s]']
+  X4_xgb_tuned_tfidf fold 1/5: 0.45531
+  X4_xgb_tuned_tfidf fold 2/5: 0.46125
+  X4_xgb_tuned_tfidf fold 3/5: 0.44399
+  X4_xgb_tuned_tfidf fold 4/5: 0.44915
+  X4_xgb_tuned_tfidf fold 5/5: 0.45552
+X4_xgb_tuned_tfidf: CV log loss = 0.45304  (8.3 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.43MB/s]']
+  X5_xgb_tuned_T fold 1/5: 0.43055
+  X5_xgb_tuned_T fold 2/5: 0.43483
+  X5_xgb_tuned_T fold 3/5: 0.42133
+  X5_xgb_tuned_T fold 4/5: 0.42100
+  X5_xgb_tuned_T fold 5/5: 0.42927
+X5_xgb_tuned_T: CV log loss = 0.42739  (4.5 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.47MB/s]']
+  X6_xgb_tuned_tfidf_T fold 1/5: 0.43116
+  X6_xgb_tuned_tfidf_T fold 2/5: 0.44010
+  X6_xgb_tuned_tfidf_T fold 3/5: 0.42202
+  X6_xgb_tuned_tfidf_T fold 4/5: 0.42529
+  X6_xgb_tuned_tfidf_T fold 5/5: 0.43062
+X6_xgb_tuned_tfidf_T: CV log loss = 0.42984  (6.9 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:07<00:00, 1.74MB/s]']
+family XGBoost done
+=== XGBoost-refit exit 14:23:39

@@ -1,0 +1,9 @@
+name,family,cv_logloss,minutes,note
+K_gate,Stack-K,0.4018,2.1,Stage C gate over 6 honest experts {}
+K_gate_resid,Stack-K,0.40358,2.2,Stage C gate over 6 honest experts {'residual': True}
+K_seq_xgb,Stack-K,0.40629,10.7,L2 XGB x5 seeds on 21 inputs + ctx
+K_seq_lr,Stack-K,0.40868,3.2,L2 LogReg on 21 inputs + ctx
+K_seq_blend,Stack-K,0.40419,0.0,"blend {'K_seq_xgb': np.float64(0.61), 'K_seq_lr': np.float64(0.39)}"
+K_seq_min_xgb,Stack-K,0.40792,9.6,L2 XGB x5 seeds on 17 inputs + ctx
+K_seq_min_lr,Stack-K,0.41058,2.9,L2 LogReg on 17 inputs + ctx
+K_seq_min_blend,Stack-K,0.40596,0.0,"blend {'K_seq_min_xgb': np.float64(0.623), 'K_seq_min_lr': np.float64(0.377)}"

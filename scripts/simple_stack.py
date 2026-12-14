@@ -45,6 +45,8 @@ EXPS = {
             "T11 + k-means distance features"),
     "T14": (CORE + ["G5_lgbm_tuned_T", "E6_et_cal_T_knn"] + KNN10 + ["Q5_knn256_T", "Q7_knn64_knnfeat", "N6_mlp512x2_ansc_knn3_bag40"],
             DIST + ("tsne", "stats"), "T12 + N6 (MLP bag40 with knn-dist)"),
+    "T15": (CORE + ["G5_lgbm_tuned_T", "E6_et_cal_T_knn"] + KNN10 + ["Q5_knn256_T", "Q7_knn64_knnfeat", "N6_mlp512x2_ansc_knn3_bag40",
+             "N7_mlp512x2_log_knn3T_bag20"], DIST + ("tsne", "stats"), "T14 + N7 (second bagged MLP with knn-dist)"),
 }
 
 

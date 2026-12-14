@@ -1,0 +1,18 @@
+saved knn_dist_tfidf.npz closest-class accuracy: 0.7852
+saved knn_dist_tsne.npz closest-class accuracy: 0.7817
+  raw fold 1/5
+  raw fold 2/5
+  raw fold 3/5
+  raw fold 4/5
+  raw fold 5/5
+{'name': 'KR2_raw', 'family': 'KNN-block', 'cv_logloss': 2.39266, 'minutes': 0.5, 'note': 'KNN k=2 on raw'}
+{'name': 'KR4_raw', 'family': 'KNN-block', 'cv_logloss': 1.48982, 'minutes': 0.5, 'note': 'KNN k=4 on raw'}
+{'name': 'KR8_raw', 'family': 'KNN-block', 'cv_logloss': 1.00622, 'minutes': 0.5, 'note': 'KNN k=8 on raw'}
+{'name': 'KR16_raw', 'family': 'KNN-block', 'cv_logloss': 0.77182, 'minutes': 0.5, 'note': 'KNN k=16 on raw'}
+{'name': 'KR32_raw', 'family': 'KNN-block', 'cv_logloss': 0.67699, 'minutes': 0.5, 'note': 'KNN k=32 on raw'}
+{'name': 'KR64_raw', 'family': 'KNN-block', 'cv_logloss': 0.65448, 'minutes': 0.5, 'note': 'KNN k=64 on raw'}
+{'name': 'KR128_raw', 'family': 'KNN-block', 'cv_logloss': 0.65746, 'minutes': 0.5, 'note': 'KNN k=128 on raw'}
+{'name': 'KR256_raw', 'family': 'KNN-block', 'cv_logloss': 0.6931, 'minutes': 0.5, 'note': 'KNN k=256 on raw'}
+{'name': 'KR512_raw', 'family': 'KNN-block', 'cv_logloss': 0.74614, 'minutes': 0.5, 'note': 'KNN k=512 on raw'}
+{'name': 'KR1024_raw', 'family': 'KNN-block', 'cv_logloss': 0.82258, 'minutes': 0.5, 'note': 'KNN k=1024 on raw'}
+KNN BLOCK DONE

@@ -1,0 +1,201 @@
+=== XGBoost start 10:50:01
+  X1_xgb_default fold 1/5: 0.47156
+  X1_xgb_default fold 2/5: 0.47842
+  X1_xgb_default fold 3/5: 0.45882
+  X1_xgb_default fold 4/5: 0.46407
+  X1_xgb_default fold 5/5: 0.47130
+X1_xgb_default: CV log loss = 0.46883  (1.1 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.19MB/s]']
+  X2_xgb_shallow fold 1/5: 0.48509
+  X2_xgb_shallow fold 2/5: 0.48559
+  X2_xgb_shallow fold 3/5: 0.46531
+  X2_xgb_shallow fold 4/5: 0.47304
+  X2_xgb_shallow fold 5/5: 0.47820
+X2_xgb_shallow: CV log loss = 0.47745  (1.5 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.48MB/s]']
+  X3_xgb_tuned fold 1/5: 0.46706
+  X3_xgb_tuned fold 2/5: 0.46782
+  X3_xgb_tuned fold 3/5: 0.45319
+  X3_xgb_tuned fold 4/5: 0.45804
+  X3_xgb_tuned fold 5/5: 0.46360
+X3_xgb_tuned: CV log loss = 0.46194  (3.5 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.51MB/s]']
+  X4_xgb_tuned_tfidf fold 1/5: 0.46079
+  X4_xgb_tuned_tfidf fold 2/5: 0.46786
+  X4_xgb_tuned_tfidf fold 3/5: 0.44906
+  X4_xgb_tuned_tfidf fold 4/5: 0.45425
+  X4_xgb_tuned_tfidf fold 5/5: 0.46286
+X4_xgb_tuned_tfidf: CV log loss = 0.45897  (4.3 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.60MB/s]']
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+waiting for t-SNE maps ...
+  X5_xgb_tuned_T fold 1/5: 0.43346
+  X5_xgb_tuned_T fold 2/5: 0.44062
+  X5_xgb_tuned_T fold 3/5: 0.42695
+  X5_xgb_tuned_T fold 4/5: 0.42610
+  X5_xgb_tuned_T fold 5/5: 0.43493
+X5_xgb_tuned_T: CV log loss = 0.43241  (2.3 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.64MB/s]']
+  X6_xgb_tuned_tfidf_T fold 1/5: 0.43617
+  X6_xgb_tuned_tfidf_T fold 2/5: 0.44739
+  X6_xgb_tuned_tfidf_T fold 3/5: 0.42774
+  X6_xgb_tuned_tfidf_T fold 4/5: 0.42964
+  X6_xgb_tuned_tfidf_T fold 5/5: 0.43591
+X6_xgb_tuned_tfidf_T: CV log loss = 0.43537  (3.7 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.42MB/s]']
+family XGBoost done
+=== XGBoost exit 0 11:21:34
+=== Screen start 11:21:34
+{'model': 'LightGBM', 'fold1_logloss': 0.47196, 'seconds': 24}
+{'model': 'CatBoost', 'fold1_logloss': 0.48134, 'seconds': 43}
+{'model': 'ExtraTrees (calibrated)', 'fold1_logloss': 0.47921, 'seconds': 103}
+{'model': 'Logistic Regression', 'fold1_logloss': 0.63579, 'seconds': 11}
+family Screen done
+=== Screen exit 0 11:24:38
+=== MLP start 11:24:38
+  M1_mlp_1x256 fold 1/5: 0.50542
+  M1_mlp_1x256 fold 2/5: 0.51460
+  M1_mlp_1x256 fold 3/5: 0.49587
+  M1_mlp_1x256 fold 4/5: 0.50196
+  M1_mlp_1x256 fold 5/5: 0.50269
+M1_mlp_1x256: CV log loss = 0.50411  (0.7 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.52MB/s]']
+  M2_mlp_2x512 fold 1/5: 0.46836
+  M2_mlp_2x512 fold 2/5: 0.47301
+  M2_mlp_2x512 fold 3/5: 0.45435
+  M2_mlp_2x512 fold 4/5: 0.46054
+  M2_mlp_2x512 fold 5/5: 0.46143
+M2_mlp_2x512: CV log loss = 0.46354  (2.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.61MB/s]']
+  M3_mlp_3layer fold 1/5: 0.47238
+  M3_mlp_3layer fold 2/5: 0.47417
+  M3_mlp_3layer fold 3/5: 0.45816
+  M3_mlp_3layer fold 4/5: 0.46659
+  M3_mlp_3layer fold 5/5: 0.46763
+M3_mlp_3layer: CV log loss = 0.46778  (3.2 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:07<00:00, 1.77MB/s]']
+  M4_mlp_4layer_T fold 1/5: 0.47120
+  M4_mlp_4layer_T fold 2/5: 0.47566
+  M4_mlp_4layer_T fold 3/5: 0.45310
+  M4_mlp_4layer_T fold 4/5: 0.45617
+  M4_mlp_4layer_T fold 5/5: 0.45971
+M4_mlp_4layer_T: CV log loss = 0.46317  (4.7 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.41MB/s]']
+  M5_resmlp_T_bag3 fold 1/5: 0.46093
+  M5_resmlp_T_bag3 fold 2/5: 0.45910
+  M5_resmlp_T_bag3 fold 3/5: 0.44171
+  M5_resmlp_T_bag3 fold 4/5: 0.44569
+  M5_resmlp_T_bag3 fold 5/5: 0.44974
+M5_resmlp_T_bag3: CV log loss = 0.45143  (29.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.58MB/s]']
+family MLP done
+=== MLP exit 0 12:05:23
+=== KNN start 12:05:23
+  K1_knn8_log fold 1/5: 1.54783
+  K1_knn8_log fold 2/5: 1.67414
+  K1_knn8_log fold 3/5: 1.60821
+  K1_knn8_log fold 4/5: 1.61919
+  K1_knn8_log fold 5/5: 1.60417
+K1_knn8_log: CV log loss = 0.94713  (2.2 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:06<00:00, 1.96MB/s]']
+  K2_knn32_log fold 1/5: 0.79477
+  K2_knn32_log fold 2/5: 0.83712
+  K2_knn32_log fold 3/5: 0.85862
+  K2_knn32_log fold 4/5: 0.79662
+  K2_knn32_log fold 5/5: 0.79826
+K2_knn32_log: CV log loss = 0.65449  (2.4 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.62MB/s]']
+  K3_knn128_log fold 1/5: 0.70215
+  K3_knn128_log fold 2/5: 0.70815
+  K3_knn128_log fold 3/5: 0.66355
+  K3_knn128_log fold 4/5: 0.70144
+  K3_knn128_log fold 5/5: 0.68999
+K3_knn128_log: CV log loss = 0.66120  (2.8 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.32MB/s]']
+  K4_knn64_tfidf_cos fold 1/5: 0.78886
+  K4_knn64_tfidf_cos fold 2/5: 0.84535
+  K4_knn64_tfidf_cos fold 3/5: 0.79901
+  K4_knn64_tfidf_cos fold 4/5: 0.75583
+  K4_knn64_tfidf_cos fold 5/5: 0.79361
+K4_knn64_tfidf_cos: CV log loss = 0.64446  (19.3 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.50MB/s]']
+  K5_knn64_tsne fold 1/5: 0.80031
+  K5_knn64_tsne fold 2/5: 0.78956
+  K5_knn64_tsne fold 3/5: 0.76443
+  K5_knn64_tsne fold 4/5: 0.73869
+  K5_knn64_tsne fold 5/5: 0.79118
+K5_knn64_tsne: CV log loss = 0.60944  (1.6 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.60MB/s]']
+  K6_knn64_log_T fold 1/5: 0.70411
+  K6_knn64_log_T fold 2/5: 0.72502
+  K6_knn64_log_T fold 3/5: 0.69318
+  K6_knn64_log_T fold 4/5: 0.71945
+  K6_knn64_log_T fold 5/5: 0.70716
+K6_knn64_log_T: CV log loss = 0.61602  (3.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:06<00:00, 1.90MB/s]']
+family KNN done
+=== KNN exit 0 12:37:54
+=== RandomForest start 12:37:54
+  R1_rf100_default fold 1/5: 0.61577
+  R1_rf100_default fold 2/5: 0.62196
+  R1_rf100_default fold 3/5: 0.60401
+  R1_rf100_default fold 4/5: 0.59700
+  R1_rf100_default fold 5/5: 0.61227
+R1_rf100_default: CV log loss = 0.58616  (1.3 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.57MB/s]']
+  R2_rf300_mf03 fold 1/5: 0.56460
+  R2_rf300_mf03 fold 2/5: 0.56609
+  R2_rf300_mf03 fold 3/5: 0.54897
+  R2_rf300_mf03 fold 4/5: 0.55712
+  R2_rf300_mf03 fold 5/5: 0.56791
+R2_rf300_mf03: CV log loss = 0.55553  (3.6 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.57MB/s]']
+  R3_rf300_calibrated fold 1/5: 0.51269
+  R3_rf300_calibrated fold 2/5: 0.51756
+  R3_rf300_calibrated fold 3/5: 0.50058
+  R3_rf300_calibrated fold 4/5: 0.50243
+  R3_rf300_calibrated fold 5/5: 0.51565
+R3_rf300_calibrated: CV log loss = 0.50828  (7.4 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.55MB/s]']
+  R4_rf300_cal_T fold 1/5: 0.45608
+  R4_rf300_cal_T fold 2/5: 0.46330
+  R4_rf300_cal_T fold 3/5: 0.45251
+  R4_rf300_cal_T fold 4/5: 0.44786
+  R4_rf300_cal_T fold 5/5: 0.46141
+R4_rf300_cal_T: CV log loss = 0.45593  (11.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.60MB/s]']
+  R5_rf300_cal_tfidf_T fold 1/5: 0.45716
+  R5_rf300_cal_tfidf_T fold 2/5: 0.46501
+  R5_rf300_cal_tfidf_T fold 3/5: 0.45069
+  R5_rf300_cal_tfidf_T fold 4/5: 0.45118
+  R5_rf300_cal_tfidf_T fold 5/5: 0.45865
+R5_rf300_cal_tfidf_T: CV log loss = 0.45594  (22.2 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:04<00:00, 2.57MB/s]']
+family RandomForest done
+=== RandomForest exit 0 13:24:17

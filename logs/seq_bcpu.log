@@ -1,0 +1,14 @@
+  SB3_lgbm_raw_K_T fold 1/5: 0.42905
+  SB3_lgbm_raw_K_T fold 2/5: 0.43561
+  SB3_lgbm_raw_K_T fold 3/5: 0.42300
+  SB3_lgbm_raw_K_T fold 4/5: 0.42621
+  SB3_lgbm_raw_K_T fold 5/5: 0.42583
+SB3_lgbm_raw_K_T: CV log loss = 0.42794  (7.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.15MB/s]']
+  SB4_et_raw_K_T fold 1/5: 0.43795
+  SB4_et_raw_K_T fold 2/5: 0.44505
+  SB4_et_raw_K_T fold 3/5: 0.43639
+  SB4_et_raw_K_T fold 4/5: 0.43427
+  SB4_et_raw_K_T fold 5/5: 0.44599
+SB4_et_raw_K_T: CV log loss = 0.43963  (18.6 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.49MB/s]']

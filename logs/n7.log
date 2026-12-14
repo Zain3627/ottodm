@@ -1,0 +1,8 @@
+  N7_mlp512x2_log_knn3T_bag20 fold 1/5: 0.43254
+  N7_mlp512x2_log_knn3T_bag20 fold 2/5: 0.43341
+  N7_mlp512x2_log_knn3T_bag20 fold 3/5: 0.42094
+  N7_mlp512x2_log_knn3T_bag20 fold 4/5: 0.42759
+  N7_mlp512x2_log_knn3T_bag20 fold 5/5: 0.42285
+N7_mlp512x2_log_knn3T_bag20: CV log loss = 0.42747  (25.8 min)
+kaggle: ['400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateSubmission']
+N7 DONE

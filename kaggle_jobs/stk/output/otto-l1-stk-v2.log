@@ -1,0 +1,40 @@
+[{"stream_name":"stdout","time":158.19748817,"data":"  K_stk_xgb fold 1/5: 0.40747\n"}
+,{"stream_name":"stdout","time":287.492365309,"data":"  K_stk_xgb fold 2/5: 0.41333\n"}
+,{"stream_name":"stdout","time":413.040296686,"data":"  K_stk_xgb fold 3/5: 0.40070\n"}
+,{"stream_name":"stdout","time":557.16601647,"data":"  K_stk_xgb fold 4/5: 0.40322\n"}
+,{"stream_name":"stdout","time":681.550516252,"data":"  K_stk_xgb fold 5/5: 0.40161\n"}
+,{"stream_name":"stdout","time":681.564340538,"data":"K_stk_xgb: CV log loss = 0.40527  (11.1 min)\n"}
+,{"stream_name":"stdout","time":721.367660808,"data":"  K_stk_lr fold 1/5: 0.41183\n"}
+,{"stream_name":"stdout","time":758.33215528,"data":"  K_stk_lr fold 2/5: 0.41756\n"}
+,{"stream_name":"stdout","time":792.263263934,"data":"  K_stk_lr fold 3/5: 0.40122\n"}
+,{"stream_name":"stdout","time":830.682302457,"data":"  K_stk_lr fold 4/5: 0.40342\n"}
+,{"stream_name":"stdout","time":864.496372596,"data":"  K_stk_lr fold 5/5: 0.40770\n"}
+,{"stream_name":"stdout","time":864.514780497,"data":"K_stk_lr: CV log loss = 0.40835  (3.0 min)\n"}
+,{"stream_name":"stdout","time":866.047307252,"data":"K_stk_blend: CV log loss = 0.40329  (blend {'K_stk_xgb': np.float64(0.634), 'K_stk_lr': np.float64(0.366)})\n"}
+,{"stream_name":"stdout","time":1157.805569183,"data":"  K_stk_xgb10 fold 1/5: 0.40754\n"}
+,{"stream_name":"stdout","time":1406.434649955,"data":"  K_stk_xgb10 fold 2/5: 0.41294\n"}
+,{"stream_name":"stdout","time":1655.778110856,"data":"  K_stk_xgb10 fold 3/5: 0.40073\n"}
+,{"stream_name":"stdout","time":1930.878449493,"data":"  K_stk_xgb10 fold 4/5: 0.40287\n"}
+,{"stream_name":"stdout","time":2171.438345245,"data":"  K_stk_xgb10 fold 5/5: 0.40140\n"}
+,{"stream_name":"stdout","time":2171.453239313,"data":"K_stk_xgb10: CV log loss = 0.40510  (21.7 min)\n"}
+,{"stream_name":"stdout","time":2298.744077585,"data":"  K_min_xgb fold 1/5: 0.41020\n"}
+,{"stream_name":"stdout","time":2414.304817525,"data":"  K_min_xgb fold 2/5: 0.41345\n"}
+,{"stream_name":"stdout","time":2538.342640977,"data":"  K_min_xgb fold 3/5: 0.40214\n"}
+,{"stream_name":"stdout","time":2664.81546488,"data":"  K_min_xgb fold 4/5: 0.40528\n"}
+,{"stream_name":"stdout","time":2775.17408004,"data":"  K_min_xgb fold 5/5: 0.40497\n"}
+,{"stream_name":"stdout","time":2775.187688208,"data":"K_min_xgb: CV log loss = 0.40721  (10.0 min)\n"}
+,{"stream_name":"stdout","time":2811.406030784,"data":"  K_min_lr fold 1/5: 0.41576\n"}
+,{"stream_name":"stdout","time":2843.533560045,"data":"  K_min_lr fold 2/5: 0.41721\n"}
+,{"stream_name":"stdout","time":2875.586088395,"data":"  K_min_lr fold 3/5: 0.40451\n"}
+,{"stream_name":"stdout","time":2907.047723074,"data":"  K_min_lr fold 4/5: 0.40739\n"}
+,{"stream_name":"stdout","time":2940.220271204,"data":"  K_min_lr fold 5/5: 0.41028\n"}
+,{"stream_name":"stdout","time":2940.237629787,"data":"K_min_lr: CV log loss = 0.41103  (2.7 min)\n"}
+,{"stream_name":"stdout","time":2941.691212672,"data":"K_min_blend: CV log loss = 0.40531  (blend {'K_min_xgb': np.float64(0.655), 'K_min_lr': np.float64(0.345)})\n"}
+,{"stream_name":"stdout","time":2941.710143795,"data":"JOB DONE\n"}
+,{"stream_name":"stderr","time":2944.249174799,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2944.249204277,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2944.485927819,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2944.485953499,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2946.107761561,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2947.038735898,"data":"[NbConvertApp] Writing 281004 bytes to __results__.html\n"}
+]

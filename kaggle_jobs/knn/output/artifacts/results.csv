@@ -1,0 +1,8 @@
+name,family,cv_logloss,minutes,note
+Q1_knn2_log,L1x-KNN,2.29035,3.0,k=2 log_std
+Q2_knn4_log,L1x-KNN,1.42601,3.0,k=4 log_std
+Q3_knn16_T,L1x-KNN,0.81216,1.6,k=16 tSNE
+Q4_knn256_log,L1x-KNN,0.70804,4.5,k=256 log_std
+Q5_knn256_T,L1x-KNN,0.57487,3.0,k=256 tSNE
+Q6_knn32_tfidf_cos,L1x-KNN,0.68629,10.7,k=32 cosine tfidf
+Q7_knn64_knnfeat,L1x-KNN,0.58852,2.2,k=64 on knn-dist features

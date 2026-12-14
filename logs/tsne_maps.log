@@ -1,0 +1,9 @@
+t-SNE map log_p5: 2.5 min
+t-SNE map log_p15: 3.2 min
+t-SNE map log_p30: 3.8 min
+t-SNE map log_p100: 7.3 min
+t-SNE map tfidf_p15: 3.1 min
+t-SNE map tfidf_p50: 4.4 min
+t-SNE map ansc_p30: 3.5 min
+t-SNE map ansc_p30_ex2: 2.7 min
+(61878, 16) (144368, 16)

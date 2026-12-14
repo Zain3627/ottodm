@@ -1,0 +1,7 @@
+name,family,cv_logloss,minutes,note
+E1_nb_raw,L1x-Other,2.75227,0.0,"multinomial Naive Bayes, raw counts"
+E2_nb_tfidf,L1x-Other,0.80126,0.0,"multinomial NB, tfidf"
+E3_lr_tfidf,L1x-Other,0.60726,0.9,LogReg tfidf
+E4_svm_tfidf_cal,L1x-Other,0.65759,1.6,"LinearSVC tfidf, sigmoid-calibrated"
+E5_lr_logknnT,L1x-Other,0.48121,1.9,LogReg on log+knn+tSNE
+E6_et_cal_T_knn,L1x-Other,0.43915,12.0,ExtraTrees calibrated raw+tSNE+knn

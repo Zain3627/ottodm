@@ -1,0 +1,45 @@
+  S1_lr_all fold 1/5: 0.41946
+  S1_lr_all fold 2/5: 0.42873
+  S1_lr_all fold 3/5: 0.40979
+  S1_lr_all fold 4/5: 0.41547
+  S1_lr_all fold 5/5: 0.41776
+S1_lr_all: CV log loss = 0.41824  (3.6 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.19MB/s]']
+  S5_gate_all fold 1/5: 0.41995
+  S5_gate_all fold 2/5: 0.42464
+  S5_gate_all fold 3/5: 0.41316
+  S5_gate_all fold 4/5: 0.41169
+  S5_gate_all fold 5/5: 0.41904
+S5_gate_all: CV log loss = 0.41770  (1.9 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.45MB/s]']
+  S6_gate_perclass_all fold 1/5: 0.42951
+  S6_gate_perclass_all fold 2/5: 0.43303
+  S6_gate_perclass_all fold 3/5: 0.41420
+  S6_gate_perclass_all fold 4/5: 0.41873
+  S6_gate_perclass_all fold 5/5: 0.42329
+S6_gate_perclass_all: CV log loss = 0.42375  (2.0 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.40MB/s]']
+  S7_gate_perclass_resid_all fold 1/5: 0.44210
+  S7_gate_perclass_resid_all fold 2/5: 0.44953
+  S7_gate_perclass_resid_all fold 3/5: 0.42911
+  S7_gate_perclass_resid_all fold 4/5: 0.43359
+  S7_gate_perclass_resid_all fold 5/5: 0.43206
+S7_gate_perclass_resid_all: CV log loss = 0.43728  (2.6 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:05<00:00, 2.31MB/s]']
+  S4_mlp_ctx_all fold 1/5: 0.41876
+  S4_mlp_ctx_all fold 2/5: 0.42487
+  S4_mlp_ctx_all fold 3/5: 0.41071
+  S4_mlp_ctx_all fold 4/5: 0.41326
+  S4_mlp_ctx_all fold 5/5: 0.41719
+S4_mlp_ctx_all: CV log loss = 0.41696  (5.8 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:09<00:00, 1.40MB/s]']
+  S2_xgb_probs_all fold 1/5: 0.41252
+  S2_xgb_probs_all fold 2/5: 0.41911
+  S2_xgb_probs_all fold 3/5: 0.40531
+  S2_xgb_probs_all fold 4/5: 0.40733
+  S2_xgb_probs_all fold 5/5: 0.41206
+S2_xgb_probs_all: CV log loss = 0.41127  (3.9 min)
+kaggle: ['100%|██████████| 12.0M/12.0M [00:06<00:00, 1.92MB/s]']
+  S3_xgb_ctx_all fold 1/5: 0.41362
+  S3_xgb_ctx_all fold 2/5: 0.41814
+  S3_xgb_ctx_all fold 3/5: 0.40347

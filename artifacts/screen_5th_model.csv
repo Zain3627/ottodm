@@ -1,0 +1,5 @@
+model,fold1_logloss,seconds
+LightGBM,0.47196,24
+ExtraTrees (calibrated),0.47921,103
+CatBoost,0.48134,43
+Logistic Regression,0.63579,11

@@ -1,0 +1,46 @@
+[{"stream_name":"stdout","time":64.32389038,"data":"  K_gate fold 1/5: 0.40580\n"}
+,{"stream_name":"stdout","time":87.948718608,"data":"  K_gate fold 2/5: 0.40918\n"}
+,{"stream_name":"stdout","time":111.685317451,"data":"  K_gate fold 3/5: 0.39497\n"}
+,{"stream_name":"stdout","time":135.181450924,"data":"  K_gate fold 4/5: 0.39845\n"}
+,{"stream_name":"stdout","time":158.710378173,"data":"  K_gate fold 5/5: 0.40060\n"}
+,{"stream_name":"stdout","time":158.723225529,"data":"K_gate: CV log loss = 0.40180  (2.1 min)\n"}
+,{"stream_name":"stdout","time":187.596184445,"data":"  K_gate_resid fold 1/5: 0.40662\n"}
+,{"stream_name":"stdout","time":213.292527376,"data":"  K_gate_resid fold 2/5: 0.41063\n"}
+,{"stream_name":"stdout","time":239.049097499,"data":"  K_gate_resid fold 3/5: 0.39680\n"}
+,{"stream_name":"stdout","time":265.472745859,"data":"  K_gate_resid fold 4/5: 0.40090\n"}
+,{"stream_name":"stdout","time":291.57638406,"data":"  K_gate_resid fold 5/5: 0.40295\n"}
+,{"stream_name":"stdout","time":291.59099677,"data":"K_gate_resid: CV log loss = 0.40358  (2.2 min)\n"}
+,{"stream_name":"stdout","time":434.173092772,"data":"  K_seq_xgb fold 1/5: 0.40911\n"}
+,{"stream_name":"stdout","time":553.997332428,"data":"  K_seq_xgb fold 2/5: 0.41342\n"}
+,{"stream_name":"stdout","time":678.406231835,"data":"  K_seq_xgb fold 3/5: 0.40157\n"}
+,{"stream_name":"stdout","time":817.478976716,"data":"  K_seq_xgb fold 4/5: 0.40417\n"}
+,{"stream_name":"stdout","time":936.133087266,"data":"  K_seq_xgb fold 5/5: 0.40317\n"}
+,{"stream_name":"stdout","time":936.14626155,"data":"K_seq_xgb: CV log loss = 0.40629  (10.7 min)\n"}
+,{"stream_name":"stdout","time":979.148943029,"data":"  K_seq_lr fold 1/5: 0.41234\n"}
+,{"stream_name":"stdout","time":1019.20976877,"data":"  K_seq_lr fold 2/5: 0.41803\n"}
+,{"stream_name":"stdout","time":1057.366951146,"data":"  K_seq_lr fold 3/5: 0.40132\n"}
+,{"stream_name":"stdout","time":1094.993424444,"data":"  K_seq_lr fold 4/5: 0.40368\n"}
+,{"stream_name":"stdout","time":1128.897651257,"data":"  K_seq_lr fold 5/5: 0.40802\n"}
+,{"stream_name":"stdout","time":1128.917032666,"data":"K_seq_lr: CV log loss = 0.40868  (3.2 min)\n"}
+,{"stream_name":"stdout","time":1130.395062598,"data":"K_seq_blend: CV log loss = 0.40419  (blend {'K_seq_xgb': np.float64(0.61), 'K_seq_lr': np.float64(0.39)})\n"}
+,{"stream_name":"stdout","time":1257.157509217,"data":"  K_seq_min_xgb fold 1/5: 0.41116\n"}
+,{"stream_name":"stdout","time":1368.699326935,"data":"  K_seq_min_xgb fold 2/5: 0.41420\n"}
+,{"stream_name":"stdout","time":1477.659042282,"data":"  K_seq_min_xgb fold 3/5: 0.40243\n"}
+,{"stream_name":"stdout","time":1599.881308685,"data":"  K_seq_min_xgb fold 4/5: 0.40609\n"}
+,{"stream_name":"stdout","time":1706.524452336,"data":"  K_seq_min_xgb fold 5/5: 0.40571\n"}
+,{"stream_name":"stdout","time":1706.536989712,"data":"K_seq_min_xgb: CV log loss = 0.40792  (9.6 min)\n"}
+,{"stream_name":"stdout","time":1740.336786609,"data":"  K_seq_min_lr fold 1/5: 0.41553\n"}
+,{"stream_name":"stdout","time":1773.891388626,"data":"  K_seq_min_lr fold 2/5: 0.41714\n"}
+,{"stream_name":"stdout","time":1808.805028349,"data":"  K_seq_min_lr fold 3/5: 0.40390\n"}
+,{"stream_name":"stdout","time":1848.130402485,"data":"  K_seq_min_lr fold 4/5: 0.40662\n"}
+,{"stream_name":"stdout","time":1882.810381663,"data":"  K_seq_min_lr fold 5/5: 0.40972\n"}
+,{"stream_name":"stdout","time":1882.828261288,"data":"K_seq_min_lr: CV log loss = 0.41058  (2.9 min)\n"}
+,{"stream_name":"stdout","time":1884.327727199,"data":"K_seq_min_blend: CV log loss = 0.40596  (blend {'K_seq_min_xgb': np.float64(0.623), 'K_seq_min_lr': np.float64(0.377)})\n"}
+,{"stream_name":"stdout","time":1884.346884321,"data":"JOB DONE\n"}
+,{"stream_name":"stderr","time":1890.15134479,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1890.151383479,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1890.439214026,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1890.439244078,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1891.49366405,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1892.511362921,"data":"[NbConvertApp] Writing 281004 bytes to __results__.html\n"}
+]

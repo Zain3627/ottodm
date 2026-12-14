@@ -1,0 +1,8 @@
+name,family,cv_logloss,minutes,note
+K_stk_xgb,Stack-K,0.40527,11.1,L2 XGB x5 seeds on 20 inputs + ctx
+K_stk_lr,Stack-K,0.40835,3.0,L2 LogReg on 20 inputs + ctx
+K_stk_blend,Stack-K,0.40329,0.0,"blend {'K_stk_xgb': np.float64(0.634), 'K_stk_lr': np.float64(0.366)}"
+K_stk_xgb10,Stack-K,0.4051,21.7,L2 XGB x10 seeds on T12 + honest experts + ctx
+K_min_xgb,Stack-K,0.40721,10.0,L2 XGB x5 seeds on 16 inputs + ctx
+K_min_lr,Stack-K,0.41103,2.7,L2 LogReg on 16 inputs + ctx
+K_min_blend,Stack-K,0.40531,0.0,"blend {'K_min_xgb': np.float64(0.655), 'K_min_lr': np.float64(0.345)}"

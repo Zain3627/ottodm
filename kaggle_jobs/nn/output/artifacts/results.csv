@@ -1,0 +1,5 @@
+name,family,cv_logloss,minutes,note
+N1_mlp_log_bag10,L1x-NN,0.46696,10.3,"512-256 on log_std, bag 10"
+N2_mlp_tfidf_bag5,L1x-NN,0.47554,5.1,"1024-512 on tfidf, bag 5"
+N3_mlp_logknnT_bag5,L1x-NN,0.44065,8.5,"1024-512-256 on log+knn+tSNE, bag 5"
+N4_resmlp_ansc_knnT_bag5,L1x-NN,0.44164,22.2,"residual 3x1024 on ansc+knn+tSNE, bag 5"
