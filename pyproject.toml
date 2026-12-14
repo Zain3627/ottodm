@@ -1,0 +1,33 @@
+[project]
+name = "project"
+version = "0.1.0"
+description = "Otto Group product classification - ECE5406 term project"
+readme = "README.md"
+authors = [
+    { name = "Zain", email = "zaintamer10@gmail.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "catboost>=1.2.10",
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "kaggle>=2.2.5",
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.18.0",
+    "numpy>=2.5.5",
+    "opentsne>=1.0.4",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "torch>=2.15.0",
+    "xgboost>=3.4.1",
+]
+
+[project.scripts]
+project = "project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
