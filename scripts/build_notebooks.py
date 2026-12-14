@@ -108,7 +108,7 @@ rows.append(dict(map="ALL 8 maps (16 features)", view="-", perplexity="-", knn_a
 pd.DataFrame(rows)
 """)
 md("""
-Each map alone already reaches roughly **70–78% accuracy from just 2 numbers**, against 26% for the majority-class baseline.
+Each map alone reaches **74–76% accuracy from just 2 numbers**, against 26% for the majority-class baseline. Larger perplexity is slightly better here: log_p100 is the best at 76.4%.\nPutting all 16 coordinates into a plain KNN gives no further gain (75.6%), because the maps overlap a lot. Tree models and neural nets can combine them better, as notebook 03 shows.
 The best 2 coordinates already carry most of the information that took 93 raw features.
 
 How we use the maps in notebook 03:
@@ -477,6 +477,42 @@ sns.heatmap(pc, annot=True, fmt=".2f", cmap="rocket_r", ax=ax)
 ax.set_title("Per-class log loss (lower is better), best run per family")
 plt.tight_layout(); plt.show()
 """)
-md("DIVERSITY_CONCLUSION")
+md("""
+## Conclusions from the single-model study
+
+**1. Best single models**
+
+| rank | run | CV log loss | Kaggle public | Kaggle private |
+|---|---|---|---|---|
+| 1 | X5 XGBoost tuned + t-SNE | 0.4274 | 0.4116 | **0.4133** |
+| 2 | G5 LightGBM tuned + t-SNE | 0.4295 | 0.4130 | 0.4150 |
+| 3 | X6 XGBoost tuned + TF-IDF + t-SNE | 0.4298 | 0.4146 | 0.4151 |
+| best MLP | M5 residual MLP + t-SNE, bag 3 | 0.4514 | 0.4331 | 0.4386 |
+| best RF | R4 calibrated RF + t-SNE | 0.4559 | 0.4435 | 0.4466 |
+| best KNN | K5 KNN on t-SNE maps only | 0.6094 | 0.7008 | 0.7214 |
+
+**2. The t-SNE features help every family.** The CV gain from adding them was:
+- Random Forest: −0.052
+- KNN: −0.045
+- XGBoost: −0.029
+- LightGBM: −0.023
+- MLP: −0.005
+
+They help tree models and KNN most, because the 2-D coordinates summarise each product's neighbourhood in a form that a single split or a distance can use directly.
+Adding TF-IDF on top of t-SNE did **not** help any family.
+
+**3. Complexity helps, up to a point.**
+- **Tuning:** gives about 0.01 for XGBoost and LightGBM.
+- **Calibration:** gives about 0.05 for Random Forest (R2 → R3), because raw forests are over-confident.
+- **MLP:** going from 1 to 2 layers gives a large gain. Going from 2 to 4 plain layers gives almost none, because the deeper nets over-fit sooner (see the train/valid gap in the curves). The residual architecture with bagging (M5, 4.8 M parameters per net) is clearly the best MLP.
+- **KNN:** the number of neighbours *k* must be large enough (≥ 32) to avoid 0-probabilities. KNN scores clearly worse on Kaggle than in CV. A likely reason is that test products are, on average, a little further from their training neighbours than training products are from each other, so KNN's confident probabilities transfer badly.
+
+**4. Diversity: what to combine in the champion vote.**
+- **XGBoost and LightGBM are near-twins.** Their best runs disagree on only 3.5% of products, and the dendrogram puts all the t-SNE tree models in one tight branch.
+- **The MLP and KNN make the most different mistakes**, disagreeing with the tree models on 9–13% of products.
+- **The per-class table shows complementary strengths.** The MLP is best on Class 1 and Class 5, while the boosted trees are best on Classes 3 and 4. All families struggle with Classes 1, 3, 4 and 7.
+
+So a good champion should take **one strong tree model (X5 or G5) + the MLP (M5) + the calibrated forest (R4) + a KNN (K5)**, one from each branch of the dendrogram, rather than many runs from the same family.
+""")
 
 build(C, NB_DIR / "03_single_models.ipynb")

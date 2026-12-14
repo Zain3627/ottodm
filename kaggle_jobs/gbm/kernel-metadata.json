@@ -1,0 +1,17 @@
+{
+ "id": "zaintamer/otto-l1-gbm-v2",
+ "title": "otto-l1-gbm-v2",
+ "code_file": "script.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": false,
+ "dataset_sources": [
+  "zaintamer/otto-stack-inputs"
+ ],
+ "competition_sources": [
+  "otto-group-product-classification-challenge"
+ ],
+ "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,34 @@
+[{"stream_name":"stdout","time":0.820599111,"data":"inputs: ['/kaggle/input/otto-group-product-classification-challenge', '/kaggle/input/otto-stack-inputs']\n"}
+,{"stream_name":"stdout","time":1.145815263,"data":"IN: /kaggle/input/otto-stack-inputs COMP: /kaggle/input/otto-group-product-classification-challenge ['sampleSubmission.csv', 'train.csv', 'test.csv']\n"}
+,{"stream_name":"stdout","time":146.837324905,"data":"  N1_mlp_log_bag10 fold 1/5: 0.47277\n"}
+,{"stream_name":"stdout","time":268.840774012,"data":"  N1_mlp_log_bag10 fold 2/5: 0.47337\n"}
+,{"stream_name":"stdout","time":390.683259569,"data":"  N1_mlp_log_bag10 fold 3/5: 0.45795\n"}
+,{"stream_name":"stdout","time":512.650906719,"data":"  N1_mlp_log_bag10 fold 4/5: 0.46440\n"}
+,{"stream_name":"stdout","time":634.073343756,"data":"  N1_mlp_log_bag10 fold 5/5: 0.46628\n"}
+,{"stream_name":"stdout","time":634.08534485,"data":"N1_mlp_log_bag10: CV log loss = 0.46696  (10.3 min)\n"}
+,{"stream_name":"stdout","time":697.251587024,"data":"  N2_mlp_tfidf_bag5 fold 1/5: 0.47563\n"}
+,{"stream_name":"stdout","time":758.826009905,"data":"  N2_mlp_tfidf_bag5 fold 2/5: 0.48433\n"}
+,{"stream_name":"stdout","time":819.705354479,"data":"  N2_mlp_tfidf_bag5 fold 3/5: 0.47004\n"}
+,{"stream_name":"stdout","time":880.642726587,"data":"  N2_mlp_tfidf_bag5 fold 4/5: 0.47336\n"}
+,{"stream_name":"stdout","time":942.028008867,"data":"  N2_mlp_tfidf_bag5 fold 5/5: 0.47435\n"}
+,{"stream_name":"stdout","time":942.039972885,"data":"N2_mlp_tfidf_bag5: CV log loss = 0.47554  (5.1 min)\n"}
+,{"stream_name":"stdout","time":1045.644986358,"data":"  N3_mlp_logknnT_bag5 fold 1/5: 0.44497\n"}
+,{"stream_name":"stdout","time":1147.021840042,"data":"  N3_mlp_logknnT_bag5 fold 2/5: 0.44856\n"}
+,{"stream_name":"stdout","time":1248.748030138,"data":"  N3_mlp_logknnT_bag5 fold 3/5: 0.43342\n"}
+,{"stream_name":"stdout","time":1350.340014407,"data":"  N3_mlp_logknnT_bag5 fold 4/5: 0.43701\n"}
+,{"stream_name":"stdout","time":1451.849486868,"data":"  N3_mlp_logknnT_bag5 fold 5/5: 0.43928\n"}
+,{"stream_name":"stdout","time":1451.862605503,"data":"N3_mlp_logknnT_bag5: CV log loss = 0.44065  (8.5 min)\n"}
+,{"stream_name":"stdout","time":1720.621571642,"data":"  N4_resmlp_ansc_knnT_bag5 fold 1/5: 0.44674\n"}
+,{"stream_name":"stdout","time":1987.349371979,"data":"  N4_resmlp_ansc_knnT_bag5 fold 2/5: 0.44879\n"}
+,{"stream_name":"stdout","time":2253.353949802,"data":"  N4_resmlp_ansc_knnT_bag5 fold 3/5: 0.43349\n"}
+,{"stream_name":"stdout","time":2520.085194432,"data":"  N4_resmlp_ansc_knnT_bag5 fold 4/5: 0.44012\n"}
+,{"stream_name":"stdout","time":2786.230026411,"data":"  N4_resmlp_ansc_knnT_bag5 fold 5/5: 0.43908\n"}
+,{"stream_name":"stdout","time":2786.242435025,"data":"N4_resmlp_ansc_knnT_bag5: CV log loss = 0.44164  (22.2 min)\n"}
+,{"stream_name":"stdout","time":2786.255468244,"data":"JOB DONE\n"}
+,{"stream_name":"stderr","time":2791.281994551,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2791.282027082,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2791.48806426,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2791.488089905,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2792.277939388,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2793.176015474,"data":"[NbConvertApp] Writing 283478 bytes to __results__.html\n"}
+]

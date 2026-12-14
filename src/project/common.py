@@ -29,10 +29,13 @@ from sklearn.metrics import log_loss
 from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / "data" / "original_data"
-ART_DIR = ROOT / "artifacts"
-SUB_DIR = ROOT / "submissions"
+import os
+
+# paths can be overridden with environment variables (used when running on Kaggle)
+ROOT = Path(os.environ.get("OTTO_ROOT", Path(__file__).resolve().parents[2]))
+DATA_DIR = Path(os.environ.get("OTTO_DATA", ROOT / "data" / "original_data"))
+ART_DIR = Path(os.environ.get("OTTO_ART", ROOT / "artifacts"))
+SUB_DIR = Path(os.environ.get("OTTO_SUB", ROOT / "submissions"))
 RESULTS_CSV = ART_DIR / "results.csv"
 
 N_CLASSES = 9
@@ -49,8 +52,12 @@ SUB_DIR.mkdir(exist_ok=True)
 # --------------------------------------------------------------------------
 def load_data():
     """Return (train_df, test_df, X, y, X_test, test_ids); y is 0..8."""
-    train = pd.read_csv(DATA_DIR / "train.csv")
-    test = pd.read_csv(DATA_DIR / "test.csv")
+    def _csv(n):
+        p = DATA_DIR / n
+        return pd.read_csv(p if p.exists() else str(p) + ".zip")
+
+    train = _csv("train.csv")
+    test = _csv("test.csv")
     feats = [c for c in train.columns if c.startswith("feat_")]
     X = train[feats].to_numpy(np.float32)
     X_test = test[feats].to_numpy(np.float32)
@@ -59,9 +66,22 @@ def load_data():
 
 
 def folds(y, n_splits=N_FOLDS, seed=SEED):
-    """The single fixed stratified split used by every model."""
+    """The single fixed stratified split used by every model.
+
+    The fold id of every training row is saved in artifacts/fold_ids.npy the first
+    time, so runs on other machines (Kaggle kernels) use exactly the same split."""
+    path = ART_DIR / "fold_ids.npy"
+    if n_splits == N_FOLDS and seed == SEED and path.exists():
+        fid = np.load(path)
+        return [(np.where(fid != k)[0], np.where(fid == k)[0]) for k in range(N_FOLDS)]
     skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
-    return list(skf.split(np.zeros(len(y)), y))
+    out = list(skf.split(np.zeros(len(y)), y))
+    if n_splits == N_FOLDS and seed == SEED:
+        fid = np.zeros(len(y), np.int8)
+        for k, (_, va) in enumerate(out):
+            fid[va] = k
+        np.save(path, fid)
+    return out
 
 
 # --------------------------------------------------------------------------
@@ -94,7 +114,40 @@ def feature_view(name, X, X_test):
     raw, log, log_std, ansc_std, tfidf, raw_tfidf      -- from the 93 counts
     T_std                                              -- the 16 t-SNE features only
     raw_T, raw_tfidf_T, log_std_T, ansc_std_T          -- '+T' = t-SNE features appended
+
+    Combinations: components joined by '+', optionally ending in '|std', e.g.
+    'raw+T+knn' or 'log+knn+T|std'. Extra components: 'T' (16 t-SNE coords),
+    'knn' (27 log distance-to-class features), 'rownorm' (counts / row total).
     """
+    if "+" in name or name.endswith("|std") or name in ("T", "knn", "rownorm"):
+        std = name.endswith("|std")
+        comps = name.replace("|std", "").split("+")
+        As, Ats = [], []
+        for c in comps:
+            if c == "T":
+                from project.features import tsne_maps
+                a, b = tsne_maps(compute=False)
+            elif c == "knn":
+                d = np.load(ART_DIR / "knn_dist_feats.npz")
+                a, b = np.log1p(d["tr"]), np.log1p(d["te"])
+            elif c == "knn3":      # distance-to-class features in log, TF-IDF and t-SNE space (81)
+                ds = [np.load(ART_DIR / f) for f in ("knn_dist_feats.npz", "knn_dist_tfidf.npz", "knn_dist_tsne.npz")]
+                a = np.log1p(np.hstack([d["tr"] for d in ds]))
+                b = np.log1p(np.hstack([d["te"] for d in ds]))
+            elif c == "kprob":     # Stage-A KNN outputs: out-of-fold class probabilities of KNNs on transformed data
+                names = ["Q2_knn4_log", "K2_knn32_log", "K4_knn64_tfidf_cos", "Q3_knn16_T", "Q5_knn256_T"]
+                a = np.hstack([np.load(ART_DIR / f"{n}_oof.npy") for n in names])
+                b = np.hstack([np.load(ART_DIR / f"{n}_test.npy") for n in names])
+            elif c == "rownorm":
+                a = X / np.maximum(X.sum(1, keepdims=True), 1)
+                b = X_test / np.maximum(X_test.sum(1, keepdims=True), 1)
+            else:
+                a, b = feature_view(c, X, X_test)
+            As.append(a), Ats.append(b)
+        A, At = np.hstack(As), np.hstack(Ats)
+        if std:
+            A, At = t_standard(A, At)
+        return np.ascontiguousarray(A, np.float32), np.ascontiguousarray(At, np.float32)
     parts = name.split("_T")[0] if name.endswith("_T") else name
     if parts == "raw":
         A, At = X, X_test
@@ -132,7 +185,7 @@ def clip_norm(p, eps=1e-15):
 
 
 def ll(y, p):
-    return log_loss(y, clip_norm(p), labels=range(N_CLASSES))
+    return log_loss(y, clip_norm(p), labels=range(p.shape[1]))
 
 
 def run_cv(name, fit_predict, X, y, X_test, family="", note="", force=False,
@@ -378,6 +431,22 @@ def catboost_model(params=None, iterations=5000, early_stop=100):
     return fit_predict
 
 
+def sk_model(make, calibrate=None):
+    """Any scikit-learn classifier: make() returns a fresh estimator.
+    calibrate='isotonic'/'sigmoid' wraps it in 3-fold CalibratedClassifierCV
+    (needed for models without good probabilities, e.g. LinearSVC)."""
+    from sklearn.calibration import CalibratedClassifierCV
+
+    def fit_predict(Xtr, ytr, Xva, yva, Xte):
+        m = make()
+        if calibrate:
+            m = CalibratedClassifierCV(m, method=calibrate, cv=3)
+        m.fit(Xtr, ytr)
+        return m.predict_proba(Xva), m.predict_proba(Xte), dict(xlabel="-", x=[], valid=[])
+
+    return fit_predict
+
+
 def logreg_model(C=1.0):
     from sklearn.linear_model import LogisticRegression
 
@@ -489,11 +558,16 @@ def plot_curves(names, title="", ncols=3, ylim=None):
             if key not in c0 or not c0[key]:
                 continue
             xkey = "valid_x" if key == "valid" and "valid_x" in c0 else "x"
-            L = min(len(c[key]) for c in cs)
-            M = np.array([c[key][:L] for c in cs])
-            x = np.array(c0[xkey][:L])
-            ax.plot(x, M.mean(0), style, color=col, label=key)
-            ax.fill_between(x, M.mean(0) - M.std(0), M.mean(0) + M.std(0), color=col, alpha=0.15)
+            # folds stop at different rounds: pad with NaN and average the folds still running
+            longest = max(cs, key=lambda c: len(c[key]))
+            L = len(longest[key])
+            M = np.full((len(cs), L), np.nan)
+            for i, c in enumerate(cs):
+                M[i, :len(c[key])] = c[key]
+            x = np.array(longest[xkey][:L])
+            mu, sd = np.nanmean(M, 0), np.nanstd(M, 0)
+            ax.plot(x, mu, style, color=col, label=key)
+            ax.fill_between(x, mu - sd, mu + sd, color=col, alpha=0.15)
         if "best" in c0:
             ax.axvline(np.mean([c["best"] for c in cs]), color="gray", ls=":", label="chosen size")
         ax.set_title(n, fontsize=9)

@@ -1,0 +1,46 @@
+[{"stream_name":"stdout","time":1.153107863,"data":"inputs: ['/kaggle/input/competitions', '/kaggle/input/datasets']\n"}
+,{"stream_name":"stdout","time":1.5791054,"data":"IN: /kaggle/input/datasets/zaintamer/otto-stack-inputs COMP: /kaggle/input/competitions/otto-group-product-classification-challenge ['sampleSubmission.csv', 'train.csv', 'test.csv']\n"}
+,{"stream_name":"stdout","time":21.263775871,"data":"  E1_nb_raw fold 1/5: 3.52441\n"}
+,{"stream_name":"stdout","time":21.523647687,"data":"  E1_nb_raw fold 2/5: 3.64750\n"}
+,{"stream_name":"stdout","time":21.771775032,"data":"  E1_nb_raw fold 3/5: 3.45060\n"}
+,{"stream_name":"stdout","time":22.030576456,"data":"  E1_nb_raw fold 4/5: 3.57929\n"}
+,{"stream_name":"stdout","time":22.279024059,"data":"  E1_nb_raw fold 5/5: 3.67841\n"}
+,{"stream_name":"stdout","time":22.296284366,"data":"E1_nb_raw: CV log loss = 2.75227  (0.0 min)\n"}
+,{"stream_name":"stdout","time":23.720594433,"data":"  E2_nb_tfidf fold 1/5: 0.79996\n"}
+,{"stream_name":"stdout","time":23.971159232,"data":"  E2_nb_tfidf fold 2/5: 0.80730\n"}
+,{"stream_name":"stdout","time":24.221602825,"data":"  E2_nb_tfidf fold 3/5: 0.79374\n"}
+,{"stream_name":"stdout","time":24.474980829,"data":"  E2_nb_tfidf fold 4/5: 0.79963\n"}
+,{"stream_name":"stdout","time":24.742297036,"data":"  E2_nb_tfidf fold 5/5: 0.80569\n"}
+,{"stream_name":"stdout","time":24.757927589,"data":"E2_nb_tfidf: CV log loss = 0.80126  (0.0 min)\n"}
+,{"stream_name":"stdout","time":36.009789359,"data":"  E3_lr_tfidf fold 1/5: 0.60605\n"}
+,{"stream_name":"stdout","time":47.062890627,"data":"  E3_lr_tfidf fold 2/5: 0.61996\n"}
+,{"stream_name":"stdout","time":58.266864809,"data":"  E3_lr_tfidf fold 3/5: 0.59937\n"}
+,{"stream_name":"stdout","time":69.125571244,"data":"  E3_lr_tfidf fold 4/5: 0.60351\n"}
+,{"stream_name":"stdout","time":80.964853364,"data":"  E3_lr_tfidf fold 5/5: 0.60740\n"}
+,{"stream_name":"stdout","time":80.986073705,"data":"E3_lr_tfidf: CV log loss = 0.60726  (0.9 min)\n"}
+,{"stream_name":"stdout","time":102.093635181,"data":"  E4_svm_tfidf_cal fold 1/5: 0.65602\n"}
+,{"stream_name":"stdout","time":122.692731484,"data":"  E4_svm_tfidf_cal fold 2/5: 0.66540\n"}
+,{"stream_name":"stdout","time":142.092308701,"data":"  E4_svm_tfidf_cal fold 3/5: 0.64860\n"}
+,{"stream_name":"stdout","time":161.027651996,"data":"  E4_svm_tfidf_cal fold 4/5: 0.65645\n"}
+,{"stream_name":"stdout","time":180.582686183,"data":"  E4_svm_tfidf_cal fold 5/5: 0.66150\n"}
+,{"stream_name":"stdout","time":180.601963796,"data":"E4_svm_tfidf_cal: CV log loss = 0.65759  (1.6 min)\n"}
+,{"stream_name":"stdout","time":204.419614502,"data":"  E5_lr_logknnT fold 1/5: 0.48671\n"}
+,{"stream_name":"stdout","time":227.965507708,"data":"  E5_lr_logknnT fold 2/5: 0.48815\n"}
+,{"stream_name":"stdout","time":250.809989271,"data":"  E5_lr_logknnT fold 3/5: 0.47287\n"}
+,{"stream_name":"stdout","time":274.595341886,"data":"  E5_lr_logknnT fold 4/5: 0.47690\n"}
+,{"stream_name":"stdout","time":297.438295931,"data":"  E5_lr_logknnT fold 5/5: 0.48141\n"}
+,{"stream_name":"stdout","time":297.458911844,"data":"E5_lr_logknnT: CV log loss = 0.48121  (1.9 min)\n"}
+,{"stream_name":"stdout","time":440.504085773,"data":"  E6_et_cal_T_knn fold 1/5: 0.43861\n"}
+,{"stream_name":"stdout","time":578.271650872,"data":"  E6_et_cal_T_knn fold 2/5: 0.45043\n"}
+,{"stream_name":"stdout","time":718.529564875,"data":"  E6_et_cal_T_knn fold 3/5: 0.43595\n"}
+,{"stream_name":"stdout","time":865.15049612,"data":"  E6_et_cal_T_knn fold 4/5: 0.42982\n"}
+,{"stream_name":"stdout","time":1016.251951407,"data":"  E6_et_cal_T_knn fold 5/5: 0.44243\n"}
+,{"stream_name":"stdout","time":1016.267313606,"data":"E6_et_cal_T_knn: CV log loss = 0.43915  (12.0 min)\n"}
+,{"stream_name":"stdout","time":1016.281847027,"data":"JOB DONE\n"}
+,{"stream_name":"stderr","time":1020.733468236,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1020.733607718,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1021.139005872,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1021.139047363,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1022.217357596,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1023.722510195,"data":"[NbConvertApp] Writing 283206 bytes to __results__.html\n"}
+]

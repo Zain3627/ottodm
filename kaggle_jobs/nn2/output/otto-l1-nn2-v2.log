@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":1.139488576,"data":"inputs: ['/kaggle/input/otto-group-product-classification-challenge', '/kaggle/input/otto-stack-inputs']\n"}
+,{"stream_name":"stdout","time":1.389678512,"data":"IN: /kaggle/input/otto-stack-inputs COMP: /kaggle/input/otto-group-product-classification-challenge ['sampleSubmission.csv', 'train.csv', 'test.csv']\n"}
+,{"stream_name":"stdout","time":539.858284743,"data":"  N5_mlp512x2_logT_bag40 fold 1/5: 0.45395\n"}
+,{"stream_name":"stdout","time":1049.578771542,"data":"  N5_mlp512x2_logT_bag40 fold 2/5: 0.45694\n"}
+,{"stream_name":"stdout","time":1557.831786083,"data":"  N5_mlp512x2_logT_bag40 fold 3/5: 0.43910\n"}
+,{"stream_name":"stdout","time":2068.84059175,"data":"  N5_mlp512x2_logT_bag40 fold 4/5: 0.44335\n"}
+,{"stream_name":"stdout","time":2575.913197319,"data":"  N5_mlp512x2_logT_bag40 fold 5/5: 0.44704\n"}
+,{"stream_name":"stdout","time":2575.927168127,"data":"N5_mlp512x2_logT_bag40: CV log loss = 0.44808  (42.6 min)\n"}
+,{"stream_name":"stdout","time":3082.4774576,"data":"  N6_mlp512x2_ansc_knn3_bag40 fold 1/5: 0.43186\n"}
+,{"stream_name":"stdout","time":3588.238031593,"data":"  N6_mlp512x2_ansc_knn3_bag40 fold 2/5: 0.43119\n"}
+,{"stream_name":"stdout","time":4092.875281407,"data":"  N6_mlp512x2_ansc_knn3_bag40 fold 3/5: 0.41905\n"}
+,{"stream_name":"stdout","time":4598.380543921,"data":"  N6_mlp512x2_ansc_knn3_bag40 fold 4/5: 0.42505\n"}
+,{"stream_name":"stdout","time":5106.000349021,"data":"  N6_mlp512x2_ansc_knn3_bag40 fold 5/5: 0.41948\n"}
+,{"stream_name":"stdout","time":5106.013374225,"data":"N6_mlp512x2_ansc_knn3_bag40: CV log loss = 0.42532  (42.1 min)\n"}
+,{"stream_name":"stdout","time":5106.027688801,"data":"JOB DONE\n"}
+,{"stream_name":"stderr","time":5112.422579645,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5112.422612094,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5112.681722781,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5112.681748653,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5113.620704392,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5114.655768729,"data":"[NbConvertApp] Writing 283479 bytes to __results__.html\n"}
+]

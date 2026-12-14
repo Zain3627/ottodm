@@ -1,0 +1,52 @@
+[{"stream_name":"stdout","time":1.184984686,"data":"inputs: ['/kaggle/input/competitions', '/kaggle/input/datasets']\n"}
+,{"stream_name":"stdout","time":1.43413274,"data":"IN: /kaggle/input/datasets/zaintamer/otto-stack-inputs COMP: /kaggle/input/competitions/otto-group-product-classification-challenge ['sampleSubmission.csv', 'train.csv', 'test.csv']\n"}
+,{"stream_name":"stdout","time":55.001678996,"data":"  Q1_knn2_log fold 1/5: 4.92720\n"}
+,{"stream_name":"stdout","time":91.598381945,"data":"  Q1_knn2_log fold 2/5: 4.75129\n"}
+,{"stream_name":"stdout","time":127.835498302,"data":"  Q1_knn2_log fold 3/5: 4.78654\n"}
+,{"stream_name":"stdout","time":164.213065319,"data":"  Q1_knn2_log fold 4/5: 4.79644\n"}
+,{"stream_name":"stdout","time":200.439662235,"data":"  Q1_knn2_log fold 5/5: 4.72550\n"}
+,{"stream_name":"stdout","time":200.456637808,"data":"Q1_knn2_log: CV log loss = 2.29035  (3.0 min)\n"}
+,{"stream_name":"stdout","time":237.297637268,"data":"  Q2_knn4_log fold 1/5: 2.77314\n"}
+,{"stream_name":"stdout","time":273.5266838,"data":"  Q2_knn4_log fold 2/5: 2.76158\n"}
+,{"stream_name":"stdout","time":310.032119237,"data":"  Q2_knn4_log fold 3/5: 2.76921\n"}
+,{"stream_name":"stdout","time":346.71954543,"data":"  Q2_knn4_log fold 4/5: 2.79493\n"}
+,{"stream_name":"stdout","time":383.47579733,"data":"  Q2_knn4_log fold 5/5: 2.74211\n"}
+,{"stream_name":"stdout","time":383.491824435,"data":"Q2_knn4_log: CV log loss = 1.42601  (3.0 min)\n"}
+,{"stream_name":"stdout","time":404.02483073,"data":"  Q3_knn16_T fold 1/5: 1.29310\n"}
+,{"stream_name":"stdout","time":422.960003106,"data":"  Q3_knn16_T fold 2/5: 1.31957\n"}
+,{"stream_name":"stdout","time":441.573122577,"data":"  Q3_knn16_T fold 3/5: 1.27801\n"}
+,{"stream_name":"stdout","time":461.978748228,"data":"  Q3_knn16_T fold 4/5: 1.29168\n"}
+,{"stream_name":"stdout","time":483.586769525,"data":"  Q3_knn16_T fold 5/5: 1.32477\n"}
+,{"stream_name":"stdout","time":483.602424806,"data":"Q3_knn16_T: CV log loss = 0.81216  (1.6 min)\n"}
+,{"stream_name":"stdout","time":538.087093434,"data":"  Q4_knn256_log fold 1/5: 0.72119\n"}
+,{"stream_name":"stdout","time":592.545016579,"data":"  Q4_knn256_log fold 2/5: 0.73041\n"}
+,{"stream_name":"stdout","time":646.815595579,"data":"  Q4_knn256_log fold 3/5: 0.70586\n"}
+,{"stream_name":"stdout","time":700.946833319,"data":"  Q4_knn256_log fold 4/5: 0.72183\n"}
+,{"stream_name":"stdout","time":754.658628539,"data":"  Q4_knn256_log fold 5/5: 0.71198\n"}
+,{"stream_name":"stdout","time":754.67386034,"data":"Q4_knn256_log: CV log loss = 0.70804  (4.5 min)\n"}
+,{"stream_name":"stdout","time":789.826122318,"data":"  Q5_knn256_T fold 1/5: 0.63945\n"}
+,{"stream_name":"stdout","time":825.064759659,"data":"  Q5_knn256_T fold 2/5: 0.63880\n"}
+,{"stream_name":"stdout","time":862.151530668,"data":"  Q5_knn256_T fold 3/5: 0.61495\n"}
+,{"stream_name":"stdout","time":898.829612629,"data":"  Q5_knn256_T fold 4/5: 0.61459\n"}
+,{"stream_name":"stdout","time":935.703849388,"data":"  Q5_knn256_T fold 5/5: 0.62806\n"}
+,{"stream_name":"stdout","time":935.719295174,"data":"Q5_knn256_T: CV log loss = 0.57487  (3.0 min)\n"}
+,{"stream_name":"stdout","time":1065.047311485,"data":"  Q6_knn32_tfidf_cos fold 1/5: 0.92198\n"}
+,{"stream_name":"stdout","time":1193.806520644,"data":"  Q6_knn32_tfidf_cos fold 2/5: 1.00373\n"}
+,{"stream_name":"stdout","time":1323.4661117,"data":"  Q6_knn32_tfidf_cos fold 3/5: 0.92024\n"}
+,{"stream_name":"stdout","time":1454.701244422,"data":"  Q6_knn32_tfidf_cos fold 4/5: 0.92033\n"}
+,{"stream_name":"stdout","time":1580.16964253,"data":"  Q6_knn32_tfidf_cos fold 5/5: 0.95294\n"}
+,{"stream_name":"stdout","time":1580.184857992,"data":"Q6_knn32_tfidf_cos: CV log loss = 0.68629  (10.7 min)\n"}
+,{"stream_name":"stdout","time":1606.643427235,"data":"  Q7_knn64_knnfeat fold 1/5: 0.69731\n"}
+,{"stream_name":"stdout","time":1632.930411529,"data":"  Q7_knn64_knnfeat fold 2/5: 0.70257\n"}
+,{"stream_name":"stdout","time":1659.139687256,"data":"  Q7_knn64_knnfeat fold 3/5: 0.68548\n"}
+,{"stream_name":"stdout","time":1685.406690741,"data":"  Q7_knn64_knnfeat fold 4/5: 0.68514\n"}
+,{"stream_name":"stdout","time":1711.722001247,"data":"  Q7_knn64_knnfeat fold 5/5: 0.69203\n"}
+,{"stream_name":"stdout","time":1711.73765964,"data":"Q7_knn64_knnfeat: CV log loss = 0.58852  (2.2 min)\n"}
+,{"stream_name":"stdout","time":1711.749207881,"data":"JOB DONE\n"}
+,{"stream_name":"stderr","time":1715.628339772,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1715.628376828,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1715.920990455,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1715.9210215,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1717.005211865,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1718.248117596,"data":"[NbConvertApp] Writing 283205 bytes to __results__.html\n"}
+]

@@ -14,4 +14,4 @@ artifacts/
 submissions/
 .ipynb_checkpoints/
 logs/
-catboost_info/
+catboost_info/kaggle_jobs/
